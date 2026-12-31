@@ -1,0 +1,35 @@
+ARQUIVO 3f6df4dd-Playable_Batman_SF.xxx: 16233 objetos
+MALHAS: Batman_Screen_Skin, Explosive_Gel_Dummy_Rig, Equipment_Batarang_Controllable_Batarang, Equipment_Batarang, Equipment_Batracker_Explosive_Gel_Detonator, Equipment_Explosive_Gel, Freeze_Jammer, FreezeBlast, FreezeCluster, Equipment_GrappleGun, Equipment_GrappleGun_Bat_Claw, Equipment_GrappleGun_Boost, Equipment_GrappleGun_Claw, Equipment_LineLauncher, Magnetic_Blaster_Attached, Magnetic_Blaster_Projectile_CENTRE, Equipment_Resonator, Equipment_Smokebomb, Equipment_Bataramg_Sonic_Anim
+REGISTRO:
+Playable_Batman (RAddContentPlayerCharacter), 334 bytes
+    posicao 0x2c -> HUD (importado)
+    posicao 0x38 -> Image (SwfMovie)
+    posicao 0x3c -> Image (SwfMovie)
+    posicao 0x44 -> RPawnPlayerBm (Class)
+    posicao 0x4c -> nome RHarpoonGunBm
+    posicao 0x54 -> nome RFreezeSprayBm
+    posicao 0x5c -> nome RMagneticBlastBm
+    posicao 0x64 -> nome RBatarang_Controllable
+    posicao 0x6c -> nome RBatarangBm
+    posicao 0x74 -> nome RResonatorTunerBm
+    posicao 0x7c -> nome RGooSprayBm
+    posicao 0x84 -> nome RFreezeClusterGrenadeBm
+    posicao 0x8c -> nome RLineLauncherBm
+    posicao 0x9c -> nome RFreezeGunJammerBm
+    posicao 0xac -> nome RBatDistract
+    posicao 0xbc -> nome RSmokeBombBm
+    posicao 0xcc -> nome RBatarangBm
+    posicao 0xd4 -> nome RHarpoonGunBm
+    posicao 0xdc -> nome RGooSprayBm
+    posicao 0xe4 -> nome RMagneticBlastBm
+    posicao 0xec -> nome RFreezeSprayBm
+    posicao 0xf4 -> nome RSmokeBombBm
+    posicao 0xfc -> nome RBatDistract
+    posicao 0x104 -> nome RLineLauncherBm
+    posicao 0x10c -> nome RFreezeGunJammerBm
+    posicao 0x114 -> nome RResonatorTunerBm
+    posicao 0x11c -> nome RFreezeClusterGrenadeBm
+    posicao 0x124 -> nome RBatarang_Controllable
+    posicao 0x138 -> PlayerCharacter_Batman (AkStateName)
+    fim
+NOMES: Playable_Batman, Playable_Batman_SF, RAddContentPlayerCharacter
