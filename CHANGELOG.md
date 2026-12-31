@@ -7,3 +7,4 @@
 - Adicionado scripts/comparar_addcontent.py e a comparação do registro de personagem.
 - Comparação da definição de personagem (Batman no 360 x Coringa); leitor passa a decodificar nomes.
 - Prova de conceito de conversão de textura DXT para o formato do Xbox 360 (scripts/textura360.py).
+- Projeto reorganizado; plano com prioridade em fidelidade ao mod; teste de textura e .gitignore.

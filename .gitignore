@@ -1,0 +1,19 @@
+# Nunca publicar arquivos do jogo, do mod ou gerados a partir deles
+*.upk
+*.xxx
+*.tfc
+*.bin
+*.zip
+*.7z
+*.7z.*
+*.rar
+*.iso
+*.xex
+*.PackagePatch
+*.png
+*.dds
+__pycache__/
+converted_assets/*
+build/*
+original_mod/*
+!*/README.md

@@ -7,23 +7,18 @@ Projeto experimental para pesquisar a viabilidade de adaptar o mod **Play As The
 Investigar se é possível disponibilizar o Coringa como personagem selecionável no Xbox 360, aproveitando como referência os arquivos e o funcionamento da edição GOTY de PC.
 
 ## Situação atual
+**Não existe DLC nem versão jogável.** Nada foi testado em console.
 
-- [x] Repositório criado.
-- [x] Objetivo e escopo documentados.
-- [ ] Identificar exatamente a versão/build do jogo no Xbox 360.
-- [ ] Inventariar os arquivos do mod de PC, sem redistribuí-los.
-- [ ] Comparar formatos e estruturas dos arquivos de PC e Xbox 360.
-- [ ] Avaliar quais recursos podem ser adaptados.
-- [ ] Preparar um protótipo separado dos arquivos originais.
-- [ ] Testar no console e registrar resultados.
-
-**Ainda não existe uma versão funcional ou compatibilidade confirmada.** A adaptação depende da análise técnica dos arquivos e pode não ser possível integralmente.
+- [x] Auditoria do mod e comparação com pacotes do Xbox 360.
+- [x] Leitura de pacotes PC e 360.
+- [x] Prova de conceito de textura (128x128).
+- [ ] Demais fases em [documentation/plano.md](documentation/plano.md).
 
 ## Organização
-
-- `docs/` — análises, descobertas e instruções de teste.
-- `notes/` — anotações de pesquisa.
-- `tools/` — ferramentas e scripts próprios do projeto.
+- `documentation/` — relatório, plano, testes e anotações.
+- `scripts/` — ferramentas próprias.
+- `tests/` — testes das ferramentas.
+- `original_mod/`, `converted_assets/`, `build/` — somente locais; o conteúdo não é publicado.
 
 ## Regras de segurança do projeto
 
@@ -41,4 +36,4 @@ Investigar se é possível disponibilizar o Coringa como personagem selecionáve
 
 ## Como contribuir
 
-Antes de implementar uma alteração, documente a hipótese em `docs/analise-tecnica.md`. Toda mudança deve ser reversível e testada primeiro em uma cópia de trabalho.
+Antes de implementar uma alteração, documente a hipótese em `documentation/analise-tecnica.md`. Toda mudança deve ser reversível e testada primeiro em uma cópia de trabalho.
