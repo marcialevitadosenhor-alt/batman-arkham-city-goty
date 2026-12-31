@@ -37,3 +37,8 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - **Hipóteses:** campos 0x2c/0x30 = cabeça/corpo; sem ragdoll; ossos compatíveis o bastante com as animações da Mulher-Gato; tabelas no fim do arquivo aceitas pelo console.
 - **Riscos:** travar ao carregar, travar ao ser derrotado (sem ragdoll), deformação.
 - **Resultado:** nenhuma mudança visível no jogo (relato de 31/12/2026). Hipótese: o jogo não está lendo o arquivo substituído; isso também põe em dúvida o resultado do teste 01. Próximo passo: retirar temporariamente o arquivo da cópia do jogo e observar.
+
+## Análise do DLC (31/12/2026, resumo gerado no celular pelo responsável)
+- `Playable_Catwoman_SF.xxx`: 14.800 objetos; define o personagem (`RAddContentPlayerCharacter`, classe `RPawnPlayerCatwoman`, equipamentos).
+- Não tem a malha do corpo (só chicote, bolas e estrepes). [H] O corpo vem de `Playable_Catwoman_Std_SF` ou do pacote da roupa selecionada.
+- Pendente: roupa selecionada nos testes, limpeza de cache e onde há outras cópias do arquivo `Std`.
