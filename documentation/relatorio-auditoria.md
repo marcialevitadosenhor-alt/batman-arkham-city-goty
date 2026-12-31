@@ -75,6 +75,11 @@ Obtido com `scripts/comparar_addcontent.py`.
 - [H] Esses scripts teriam de ser convertidos para big-endian, e ainda podem depender de outras partes que o mod altera nos pacotes do jogo.
 - Um tipo de campo (0xd) do objeto do Coringa ainda não foi decodificado.
 
+## Prova de conceito: textura (30/12/2026)
+- [V] Uma textura DXT1 128x128 do console (logotipo, `Playable_Batman`) aparece correta depois de desfazer a organização do 360 (`scripts/textura360.py`).
+- [V] `Joker_Body_D` 128x128 foi convertida para o formato do 360 e de volta, com resultado idêntico ao original.
+- Limites: só o nível 128x128; mips maiores (arquivos de textura externos), mips menores e DXT5 no console não foram testados. A textura não foi inserida em pacote nem testada no console.
+
 ## Dependências de PC
 - TFC Installer para aplicar o mod [V].
 - Edição de `PCGame.ini`, seção `[BmGame.RPlayerController]`, com entradas `PlayableCharactersV2` para `Joker` e `Joker_Sick` [V]. No console, a configuração costuma ser empacotada; o equivalente precisa ser localizado [G/H].

@@ -6,3 +6,4 @@
 - Comparação com pacotes de personagem do Xbox 360; adicionados scripts de leitura (inventario_upk.py, lzx.py).
 - Adicionado scripts/comparar_addcontent.py e a comparação do registro de personagem.
 - Comparação da definição de personagem (Batman no 360 x Coringa); leitor passa a decodificar nomes.
+- Prova de conceito de conversão de textura DXT para o formato do Xbox 360 (scripts/textura360.py).
