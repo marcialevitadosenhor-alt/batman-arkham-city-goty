@@ -49,6 +49,19 @@ Há também 7 StaticMesh, sons Wwise (AkBank/AkEvent) e objetos de script (class
 - Não testado: conversão de texturas, malhas, animações e áudio; nada foi executado em console.
 - Ferramentas: `scripts/inventario_upk.py` e `scripts/lzx.py` (somente leitura).
 
+## Registro do personagem: Mulher-Gato (360) x Coringa (PC)
+Obtido com `scripts/comparar_addcontent.py`.
+
+| Campo (posição PC / 360) | Mulher-Gato | Coringa Std |
+|---|---|---|
+| 0x30 / 0x2c [H: mesma função] | Catwoman_Whip_Skin | Joker_Head_Skin |
+| 0x34 / não visto | — | Joker_Body_Skin |
+| 0x3c / 0x38 | Catwoman_Ragdoll (PhysicsAsset) | Joker_Ragdoll (PhysicsAsset) |
+
+- [V] Os dois lados usam o mesmo formato compacto; as posições dos campos diferem entre PC e 360 nos objetos vistos.
+- [H] Um conversor precisa remapear essas posições, não apenas inverter a ordem dos bytes. A correspondência entre os campos ainda precisa de confirmação.
+- [V] `Playable_Joker` define `RAddContentPlayerCharacter` ligado à classe `RPawnPlayerChallengeJoker`, mais HUD e imagens. Falta o objeto equivalente da Mulher-Gato no console para comparar.
+
 ## Dependências de PC
 - TFC Installer para aplicar o mod [V].
 - Edição de `PCGame.ini`, seção `[BmGame.RPlayerController]`, com entradas `PlayableCharactersV2` para `Joker` e `Joker_Sick` [V]. No console, a configuração costuma ser empacotada; o equivalente precisa ser localizado [G/H].

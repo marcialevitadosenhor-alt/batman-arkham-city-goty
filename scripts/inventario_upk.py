@@ -51,14 +51,17 @@ def ler(path):
             p += -2 * l
         p += 8
     imps = [names[u(b, io + 28 * i + 20, 'i')[0]] for i in range(ic)]
-    cont, p = collections.Counter(), eo
+    cont, p, exports = collections.Counter(), eo, []
     for _ in range(ec):
         cls, gen = u(b, p, 'i')[0], u(b, p + 48, 'i')[0]
         assert 0 <= gen < 50
+        classe = 'Class' if cls == 0 else imps[-cls - 1] if cls < 0 else 'export'
+        exports.append(dict(classe=classe, nome=names[u(b, p + 12, 'i')[0]], offset=u(b, p + 40, 'i')[0], tamanho=u(b, p + 36, 'i')[0]))
         p += 72 + 4 * gen
-        cont['Class' if cls == 0 else imps[-cls - 1] if cls < 0 else 'export'] += 1
+        cont[classe] += 1
     return dict(plataforma='Xbox 360' if e == '>' else 'PC', versao=(ver, lic),
-                compressao={1: 'zlib', 2: 'LZO', 4: 'LZX'}[flag], objetos=cont)
+                compressao={1: 'zlib', 2: 'LZO', 4: 'LZX'}[flag], objetos=cont,
+                dados=b, ordem=e, nomes=names, imports=imps, exports=exports)
 
 if __name__ == '__main__':
     for f in sys.argv[1:]:
