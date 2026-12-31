@@ -12,3 +12,4 @@
 - Teste 01: relatado como bem-sucedido; confirmação da troca do arquivo pendente.
 - Analisados Bio_Joker e Bio_Joker1: sem modelo 3D.
 - Pesquisa de repositórios públicos (documentation/referencias.md).
+- Localizado o modelo do Coringa do console (CV_Clayface_Joker) e comparado com o mod.

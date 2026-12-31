@@ -82,8 +82,25 @@ Obtido com `scripts/comparar_addcontent.py`.
 
 ## Arquivos do Coringa já presentes no console
 - [V] `Bio_Joker_SF.xxx` e `Bio_Joker1_SF.xxx` têm 1 textura e objetos ShaderCache; não têm modelo, materiais nem animações.
-- Pendente: localizar o pacote do jogo que contém o modelo 3D do Coringa (lista de arquivos com nomes e tamanhos).
+- Modelo 3D localizado em `CV_Clayface_Joker.xxx` (ver seção abaixo).
 - Pendente: confirmar pelo tamanho do arquivo que o Teste 01 usou o pacote regravado.
+
+## Modelo do Coringa no console (31/12/2026)
+`CV_Clayface_Joker.xxx` comparado com `Playable_Joker_Std_SF.upk` [V]:
+
+| Item | Console | Mod | Nomes em comum |
+|---|---:|---:|---:|
+| SkeletalMesh (Joker_Head_Skin, Joker_Body_Skin) | 3 | 2 | 2 |
+| Texture2D | 31 | 31 | 31 |
+| MaterialInstanceConstant | 9 | 9 | 9 |
+| Material | 4 | 4 | 4 |
+| Nomes de ossos (filtro aproximado) | 95 | 98 | 95 |
+| PhysicsAsset (Joker_Ragdoll) | 0 | 1 | 0 |
+
+- O console tem, além disso, `Joker_Sick_Body_Skin`.
+- [H] Estes recursos podem servir de base fiel, sem converter malha, textura e material de PC. Nomes iguais não provam conteúdo igual; falta comparar malhas e imagens.
+- [V] O objeto ShaderCache deste pacote tem só 23 bytes; onde ficam os shaders destes materiais ainda não foi determinado.
+- Arquivos `Dlg-*` são de diálogo e não têm modelo. `Death_Joker*.xxx` não foram lidos pelo script.
 
 ## Dependências de PC
 - TFC Installer para aplicar o mod [V].
