@@ -2,3 +2,4 @@
 
 ## 2026-12-30
 - Adicionado relatório de auditoria inicial (documentation/relatorio-auditoria.md). Nenhum recurso convertido ou testado.
+- Auditoria do ZIP do mod: hashes conferidos (28/28) e conteúdo dos 8 .upk inventariado.

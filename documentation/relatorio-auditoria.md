@@ -1,12 +1,28 @@
 # Relatório de auditoria — Play As Joker para Xbox 360 RGH (30/12/2026)
 
 ## Alcance e limites
-- Analisado: os arquivos do repositório (inventário, manifesto SHA-256, resumo do Read Me) e uma pesquisa pública breve.
-- **Não analisado: o conteúdo do `BatmanArkhamCity_PlayAsJoker.zip`**, que não está disponível nesta sessão. Portanto modelos, texturas, animações e scripts dentro dos `.upk` ainda não foram examinados.
+- Analisado em 30/12/2026: o ZIP do mod (Nexus 846, V2). Os 28 arquivos têm SHA-256 idêntico ao manifesto **[V]**.
+- Os 8 `.upk` foram descompactados e suas tabelas de objetos lidas. Os modelos e texturas não foram abertos visualmente.
 - Nenhum arquivo foi convertido e nada foi testado em console.
-- Manifesto: 28 entradas, hashes com formato válido (64 caracteres), 51.475.094 bytes. Os hashes não foram recalculados (sem o ZIP).
 
-Marcação: **[V]** verificado no repositório · **[G]** conhecimento geral da Unreal Engine 3 / Xbox 360, não verificado nestes arquivos · **[H]** hipótese.
+Marcação: **[V]** verificado · **[G]** conhecimento geral da Unreal Engine 3 / Xbox 360 · **[H]** hipótese.
+
+## Conteúdo dos pacotes [V]
+Formato PC, little-endian, versão 805, licensee 101. Compressão: LZO (TGPipe, TGStun) e zlib (os outros 6).
+
+| Pacote | SkeletalMesh | Texture2D | AnimSequence | Material |
+|---|---:|---:|---:|---:|
+| Playable_Joker | 21 | 208 | 2173 | 60 |
+| Playable_Joker_Sick | 1 | 31 | 6 | 4 |
+| Playable_Joker_Std | 2 | 31 | 6 | 4 |
+| FEChar_Joker | 1 | 32 | 9 | 4 |
+| FEChar_Joker_Sick | 1 | 32 | 9 | 4 |
+| Anim_TG | 0 | 11 | 221 | 12 |
+| Anim_TGStun | 0 | 0 | 4 | 1 |
+| Anim_TGPipe | 0 | 0 | 32 | 0 |
+| **Total** | **26** | **345** | **2460** | **89** |
+
+Há também 7 StaticMesh, sons Wwise (AkBank/AkEvent) e objetos de script (classes e funções). As contagens incluem itens que podem se repetir entre pacotes.
 
 ## O que há no mod
 | Grupo | Qtde / bytes | Situação para o Xbox 360 |
@@ -33,11 +49,11 @@ Marcação: **[V]** verificado no repositório · **[G]** conhecimento geral da 
 Um console RGH permite carregar pacotes não assinados pela Microsoft [G]. Isso não torna o conteúdo compatível com o jogo.
 
 ## Licença
-Não há registro de autorização do autor do mod para adaptar ou redistribuir. Confirmar no Read Me e com o autor antes de publicar qualquer recurso convertido. Recursos derivados do jogo não vão para o repositório.
+O Read Me traz só instruções de instalação, sem licença nem autorização. Confirmar na página do mod ou com o autor antes de publicar qualquer recurso convertido. Recursos derivados do jogo não vão para o repositório.
 
 ## Viabilidade e alternativa
 Viabilidade **não demonstrada**. Ordem proposta:
-1. Ler os cabeçalhos dos 8 `.upk` (versão, compressão) e listar os objetos.
+1. ~~Ler os cabeçalhos dos 8 `.upk` e listar os objetos.~~ Feito.
 2. Comparar com as informações de um pacote de personagem da cópia do jogo do responsável.
 3. Prova de conceito pequena: uma textura ou um modelo, antes do personagem inteiro.
 4. Se o DLC não for viável: modificar uma **cópia** extraída do jogo (com backup), em vez de criar DLC.
