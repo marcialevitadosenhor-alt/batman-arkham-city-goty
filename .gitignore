@@ -17,3 +17,7 @@ converted_assets/*
 build/*
 original_mod/*
 !*/README.md
+scripts/resumo.txt
+lista_dlc.txt
+scripts/extraido/
+scripts/saida/
