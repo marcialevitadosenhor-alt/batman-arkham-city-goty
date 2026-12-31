@@ -14,3 +14,4 @@
 - Pesquisa de repositórios públicos (documentation/referencias.md).
 - Localizado o modelo do Coringa do console (CV_Clayface_Joker) e comparado com o mod.
 - Teste 02 preparado (scripts/trocar_malha.py); leitor aceita pacotes sem compressão. Não testado no console.
+- Adicionado scripts/rodar_teste2.py (gera o teste 02 pelo celular).
