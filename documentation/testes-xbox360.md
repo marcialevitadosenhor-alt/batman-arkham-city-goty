@@ -36,4 +36,4 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - **Condição:** o teste 01 precisa estar confirmado (arquivo de 1.719.022 bytes na pasta usada pelo jogo); isso ainda não foi confirmado.
 - **Hipóteses:** campos 0x2c/0x30 = cabeça/corpo; sem ragdoll; ossos compatíveis o bastante com as animações da Mulher-Gato; tabelas no fim do arquivo aceitas pelo console.
 - **Riscos:** travar ao carregar, travar ao ser derrotado (sem ragdoll), deformação.
-- **Resultado:** ainda não testado.
+- **Resultado:** nenhuma mudança visível no jogo (relato de 31/12/2026). Hipótese: o jogo não está lendo o arquivo substituído; isso também põe em dúvida o resultado do teste 01. Próximo passo: retirar temporariamente o arquivo da cópia do jogo e observar.
