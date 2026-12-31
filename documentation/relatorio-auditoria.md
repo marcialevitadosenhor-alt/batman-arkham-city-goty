@@ -33,6 +33,22 @@ Há também 7 StaticMesh, sons Wwise (AkBank/AkEvent) e objetos de script (class
 | XMLs/descritores do TFC Installer | 5 [V] | Exclusivos do fluxo de PC [H] |
 | Read Me | 1 [V] | Referência de instalação |
 
+## Comparação com o Xbox 360 (Mulher-Gato, 3 pacotes) [V]
+| Item | Mod (PC) | Jogo (Xbox 360) |
+|---|---|---|
+| Extensão | `.upk` | `.xxx` |
+| Ordem dos bytes | little-endian | big-endian |
+| Versão / licensee | 805 / 101 | 805 / 101 |
+| Compressão | zlib / LZO | LZX |
+| Objetos `ShaderCache` nos pacotes analisados | 0 (nos 3 `Playable_Joker*`) | presentes |
+| `RAddContentPlayerCharacterMesh` | em `Joker_Std` e `Joker_Sick` | presente |
+
+- A mesma versão de pacote é um bom sinal: a estrutura das tabelas é igual. Os dados internos (texturas, malhas, scripts) ainda precisam ser convertidos [G].
+- O Coringa usa o mesmo mecanismo de conteúdo adicional de personagem (`RAddContent...`) da Mulher-Gato. Isso apoia a ideia de DLC, mas não prova que o console aceite um personagem novo [H].
+- Shaders são o principal obstáculo: os materiais do Coringa precisarão de shaders para a GPU do console [H].
+- Não testado: conversão de texturas, malhas, animações e áudio; nada foi executado em console.
+- Ferramentas: `scripts/inventario_upk.py` e `scripts/lzx.py` (somente leitura).
+
 ## Dependências de PC
 - TFC Installer para aplicar o mod [V].
 - Edição de `PCGame.ini`, seção `[BmGame.RPlayerController]`, com entradas `PlayableCharactersV2` para `Joker` e `Joker_Sick` [V]. No console, a configuração costuma ser empacotada; o equivalente precisa ser localizado [G/H].
@@ -54,7 +70,7 @@ O Read Me traz só instruções de instalação, sem licença nem autorização.
 ## Viabilidade e alternativa
 Viabilidade **não demonstrada**. Ordem proposta:
 1. ~~Ler os cabeçalhos dos 8 `.upk` e listar os objetos.~~ Feito.
-2. Comparar com as informações de um pacote de personagem da cópia do jogo do responsável.
+2. ~~Comparar com um pacote de personagem do console.~~ Feito (cabeçalhos e tipos de objeto).
 3. Prova de conceito pequena: uma textura ou um modelo, antes do personagem inteiro.
 4. Se o DLC não for viável: modificar uma **cópia** extraída do jogo (com backup), em vez de criar DLC.
 

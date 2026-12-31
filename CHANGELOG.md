@@ -3,3 +3,4 @@
 ## 2026-12-30
 - Adicionado relatório de auditoria inicial (documentation/relatorio-auditoria.md). Nenhum recurso convertido ou testado.
 - Auditoria do ZIP do mod: hashes conferidos (28/28) e conteúdo dos 8 .upk inventariado.
+- Comparação com pacotes de personagem do Xbox 360; adicionados scripts de leitura (inventario_upk.py, lzx.py).
