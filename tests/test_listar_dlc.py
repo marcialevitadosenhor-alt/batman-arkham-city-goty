@@ -21,4 +21,13 @@ with tempfile.TemporaryDirectory() as d:
     p = os.path.join(d, 'pacote')
     open(p, 'wb').write(bytes(h) + bytes(0x1000) + tabela.ljust(0x1000, b'\0'))  # 1 bloco de hash + tabela
     assert arquivos(p) == [('Cooked/Playable_Catwoman_Std_SF.xxx', 458752)]
+with tempfile.TemporaryDirectory() as d:
+    dados = os.urandom(5000)
+    e = entrada(b'x.xxx', False, -1, len(dados))
+    e[0x28] |= 0x40
+    e[0x2F:0x32] = (1).to_bytes(3, 'little')
+    p, s = os.path.join(d, 'pacote'), os.path.join(d, 'x')
+    open(p, 'wb').write(bytes(h) + bytes(0x1000) + bytes(e).ljust(0x1000, b'\0') + dados.ljust(0x2000, b'\0'))
+    arquivos(p, 'x.xxx', s)
+    assert open(s, 'rb').read() == dados
 print('ok')

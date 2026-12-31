@@ -2,7 +2,8 @@
 Coloque uma COPIA do pacote na mesma pasta deste script e execute (ex.: Pydroid 3)."""
 import os, struct
 
-def arquivos(caminho):
+def arquivos(caminho, extrair=None, destino=None):
+    """Lista (nome, tamanho). Se 'extrair' for um nome de arquivo, grava uma copia dele em 'destino'."""
     with open(caminho, 'rb') as f:
         h = f.read(0x1000)
         if h[:4] not in (b'CON ', b'LIVE', b'PIRS'):
@@ -31,6 +32,18 @@ def arquivos(caminho):
                 nome = e[:e[0x28] & 0x3F].decode('latin1')
                 pai, tam = struct.unpack_from('>hI', e, 0x32)
                 entradas.append((nome, pai, bool(e[0x28] & 0x80), tam))
+                if nome == extrair and not e[0x28] & 0x80:
+                    if not e[0x28] & 0x40:
+                        raise ValueError(nome + ': blocos fora de ordem, extracao nao suportada')
+                    inicio, resta, atual = int.from_bytes(e[0x2F:0x32], 'little'), tam, f.tell()
+                    with open(destino, 'wb') as s:
+                        for k in range((tam + 0xFFF) // 0x1000):
+                            f.seek(posicao(inicio + k))
+                            parte = f.read(min(0x1000, resta))
+                            s.write(parte)
+                            resta -= len(parte)
+                    assert resta == 0 and os.path.getsize(destino) == tam, 'arquivo incompleto'
+                    f.seek(atual)
 
     def completo(k):
         nome, pai = entradas[k][0], entradas[k][1]

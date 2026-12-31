@@ -18,3 +18,4 @@
 - Teste 02: sem mudança visível; falta confirmar qual arquivo o jogo lê.
 - Diagnóstico: sem o arquivo na pasta, a Mulher-Gato aparece normal; o jogo lê outra cópia (os testes 01 e 02 não foram efetivos).
 - Confirmado: a Mulher-Gato é lida de um pacote de DLC. Adicionado scripts/listar_dlc.py (somente leitura; testado só com pacote sintético).
+- DLC: 21 arquivos da Mulher-Gato listados (sem Playable_Catwoman_Std_SF); adicionado scripts/extrair_dlc.py.
