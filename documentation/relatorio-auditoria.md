@@ -71,7 +71,8 @@ Obtido com `scripts/comparar_addcontent.py`.
 | Telas/imagens | HUD e 2 SwfMovie | HUD e 3 SwfMovie |
 
 - [V] O jogo do console usa a mesma estrutura de definição de personagem que o mod.
-- [H] A classe do Coringa e seus equipamentos precisam existir no jogo ou vir no pacote; os scripts teriam de ser convertidos para big-endian.
+- [V] `Playable_Joker` traz as próprias classes (entre elas RPawnPlayerChallengeJoker e equipamentos do Coringa).
+- [H] Esses scripts teriam de ser convertidos para big-endian, e ainda podem depender de outras partes que o mod altera nos pacotes do jogo.
 - Um tipo de campo (0xd) do objeto do Coringa ainda não foi decodificado.
 
 ## Dependências de PC
