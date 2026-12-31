@@ -9,3 +9,4 @@
 - Prova de conceito de conversão de textura DXT para o formato do Xbox 360 (scripts/textura360.py).
 - Projeto reorganizado; plano com prioridade em fidelidade ao mod; teste de textura e .gitignore.
 - Teste 01 preparado: scripts/regravar.py (pacote do 360 sem compressão). Não testado no console.
+- Teste 01: relatado como bem-sucedido; confirmação da troca do arquivo pendente.

@@ -29,4 +29,4 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - **Passos:** usar uma cópia do jogo; guardar o original; trocar o arquivo; jogar com a Mulher-Gato.
 - **Passou se:** o jogo inicia, a Mulher-Gato carrega com aparência normal e não trava.
 - **Se falhar:** restaurar o original. Causas possíveis [H]: o jogo exige compressão, ou há um índice de tamanhos (`Xbox360TOC.txt`) que precisa ser atualizado.
-- **Resultado:** ainda não testado.
+- **Resultado:** "A" (funcionou normalmente), relatado pelo responsável em 30/12/2026. Falta confirmar que o jogo leu o arquivo regravado (local da troca e tamanho do arquivo no console).
