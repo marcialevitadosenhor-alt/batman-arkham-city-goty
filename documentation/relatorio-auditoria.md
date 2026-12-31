@@ -62,6 +62,18 @@ Obtido com `scripts/comparar_addcontent.py`.
 - [H] Um conversor precisa remapear essas posições, não apenas inverter a ordem dos bytes. A correspondência entre os campos ainda precisa de confirmação.
 - [V] `Playable_Joker` define `RAddContentPlayerCharacter` ligado à classe `RPawnPlayerChallengeJoker`, mais HUD e imagens. Falta o objeto equivalente da Mulher-Gato no console para comparar.
 
+## Definição do personagem: Batman (360) x Coringa (PC)
+| Item | `Playable_Batman` (360) | `Playable_Joker` (PC) |
+|---|---|---|
+| Objeto `RAddContentPlayerCharacter` | 334 bytes | 161 bytes |
+| Classe do personagem | RPawnPlayerBm | RPawnPlayerChallengeJoker |
+| Equipamentos citados | arpéu, batarangues, spray de gel etc. | cartas, arma, bomba remota, caixa-surpresa etc. |
+| Telas/imagens | HUD e 2 SwfMovie | HUD e 3 SwfMovie |
+
+- [V] O jogo do console usa a mesma estrutura de definição de personagem que o mod.
+- [H] A classe do Coringa e seus equipamentos precisam existir no jogo ou vir no pacote; os scripts teriam de ser convertidos para big-endian.
+- Um tipo de campo (0xd) do objeto do Coringa ainda não foi decodificado.
+
 ## Dependências de PC
 - TFC Installer para aplicar o mod [V].
 - Edição de `PCGame.ini`, seção `[BmGame.RPlayerController]`, com entradas `PlayableCharactersV2` para `Joker` e `Joker_Sick` [V]. No console, a configuração costuma ser empacotada; o equivalente precisa ser localizado [G/H].

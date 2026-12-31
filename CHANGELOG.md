@@ -5,3 +5,4 @@
 - Auditoria do ZIP do mod: hashes conferidos (28/28) e conteúdo dos 8 .upk inventariado.
 - Comparação com pacotes de personagem do Xbox 360; adicionados scripts de leitura (inventario_upk.py, lzx.py).
 - Adicionado scripts/comparar_addcontent.py e a comparação do registro de personagem.
+- Comparação da definição de personagem (Batman no 360 x Coringa); leitor passa a decodificar nomes.
