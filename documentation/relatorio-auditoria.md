@@ -80,6 +80,11 @@ Obtido com `scripts/comparar_addcontent.py`.
 - [V] `Joker_Body_D` 128x128 foi convertida para o formato do 360 e de volta, com resultado idêntico ao original.
 - Limites: só o nível 128x128; mips maiores (arquivos de textura externos), mips menores e DXT5 no console não foram testados. A textura não foi inserida em pacote nem testada no console.
 
+## Arquivos do Coringa já presentes no console
+- [V] `Bio_Joker_SF.xxx` e `Bio_Joker1_SF.xxx` têm 1 textura e objetos ShaderCache; não têm modelo, materiais nem animações.
+- Pendente: localizar o pacote do jogo que contém o modelo 3D do Coringa (lista de arquivos com nomes e tamanhos).
+- Pendente: confirmar pelo tamanho do arquivo que o Teste 01 usou o pacote regravado.
+
 ## Dependências de PC
 - TFC Installer para aplicar o mod [V].
 - Edição de `PCGame.ini`, seção `[BmGame.RPlayerController]`, com entradas `PlayableCharactersV2` para `Joker` e `Joker_Sick` [V]. No console, a configuração costuma ser empacotada; o equivalente precisa ser localizado [G/H].
