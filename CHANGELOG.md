@@ -16,3 +16,4 @@
 - Teste 02 preparado (scripts/trocar_malha.py); leitor aceita pacotes sem compressão. Não testado no console.
 - Adicionado scripts/rodar_teste2.py (gera o teste 02 pelo celular).
 - Teste 02: sem mudança visível; falta confirmar qual arquivo o jogo lê.
+- Diagnóstico: sem o arquivo na pasta, a Mulher-Gato aparece normal; o jogo lê outra cópia (os testes 01 e 02 não foram efetivos).
