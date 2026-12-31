@@ -1,0 +1,59 @@
+# Relatório de auditoria — Play As Joker para Xbox 360 RGH (30/12/2026)
+
+## Alcance e limites
+- Analisado: os arquivos do repositório (inventário, manifesto SHA-256, resumo do Read Me) e uma pesquisa pública breve.
+- **Não analisado: o conteúdo do `BatmanArkhamCity_PlayAsJoker.zip`**, que não está disponível nesta sessão. Portanto modelos, texturas, animações e scripts dentro dos `.upk` ainda não foram examinados.
+- Nenhum arquivo foi convertido e nada foi testado em console.
+- Manifesto: 28 entradas, hashes com formato válido (64 caracteres), 51.475.094 bytes. Os hashes não foram recalculados (sem o ZIP).
+
+Marcação: **[V]** verificado no repositório · **[G]** conhecimento geral da Unreal Engine 3 / Xbox 360, não verificado nestes arquivos · **[H]** hipótese.
+
+## O que há no mod
+| Grupo | Qtde / bytes | Situação para o Xbox 360 |
+|---|---|---|
+| Pacotes `.upk` (personagem, tela de seleção, animações) | 8 / 50.707.337 [V] | Converter ou reconstruir [G] |
+| `.PackagePatch` sobre pacotes do jogo | 10 / 37.887 [V] | Não aplicáveis; refazer contra os pacotes do 360 [G] |
+| Localização `.int` e `.IniPatch` | 4 [V] | Texto; aproveitável como referência, talvez diretamente [H] |
+| XMLs/descritores do TFC Installer | 5 [V] | Exclusivos do fluxo de PC [H] |
+| Read Me | 1 [V] | Referência de instalação |
+
+## Dependências de PC
+- TFC Installer para aplicar o mod [V].
+- Edição de `PCGame.ini`, seção `[BmGame.RPlayerController]`, com entradas `PlayableCharactersV2` para `Joker` e `Joker_Sick` [V]. No console, a configuração costuma ser empacotada; o equivalente precisa ser localizado [G/H].
+
+## Obstáculos no Xbox 360
+1. **Formato dos pacotes:** 360 usa big-endian, compressão própria e texturas reorganizadas (tiling) [G]. Copiar os `.upk` de PC não deve funcionar.
+2. **Shaders e materiais:** shaders de PC não rodam na GPU do console. É o maior risco técnico [G].
+3. **Patches em pacotes base:** o mod altera 10 pacotes do jogo [V]. Um DLC em geral adiciona conteúdo, não altera pacotes base [G]. Um DLC "puro" provavelmente não basta.
+4. **Registro do personagem:** não se sabe se o jogo aceita um personagem novo declarado por DLC [H].
+5. **Ferramentas:** há ferramentas públicas para descompactar/ler pacotes (Gildor) e uma para editar textos em PC e console; não confirmei nenhuma que reconstrua personagens para Arkham City no 360.
+6. **GOTY x original:** diferenças de arquivos, IDs e atualização não verificadas.
+
+## RGH
+Um console RGH permite carregar pacotes não assinados pela Microsoft [G]. Isso não torna o conteúdo compatível com o jogo.
+
+## Licença
+Não há registro de autorização do autor do mod para adaptar ou redistribuir. Confirmar no Read Me e com o autor antes de publicar qualquer recurso convertido. Recursos derivados do jogo não vão para o repositório.
+
+## Viabilidade e alternativa
+Viabilidade **não demonstrada**. Ordem proposta:
+1. Ler os cabeçalhos dos 8 `.upk` (versão, compressão) e listar os objetos.
+2. Comparar com as informações de um pacote de personagem da cópia do jogo do responsável.
+3. Prova de conceito pequena: uma textura ou um modelo, antes do personagem inteiro.
+4. Se o DLC não for viável: modificar uma **cópia** extraída do jogo (com backup), em vez de criar DLC.
+
+## Plano de testes (nenhum executado)
+| # | Teste | Critério |
+|---|---|---|
+| 1 | Console reconhece o pacote | Aparece no gerenciador de conteúdo |
+| 2 | GOTY reconhece | Jogo inicia e lista o conteúdo |
+| 3 | Carregamento | Coringa selecionável e carrega 3 vezes seguidas |
+| 4 | Texturas | Sem cores trocadas, blocos ou partes invisíveis |
+| 5 | Animações | Parado, andar, correr, pular sem pose travada |
+| 6 | Combate | Golpes, contra-ataque e dano funcionam |
+| 7 | Estabilidade | 30 minutos sem travar |
+
+## Referências
+- https://github.com/ahmet-celik/UPKTool-Batman-Arkham-City
+- https://www.gildor.org/projects/umodel/readme
+- https://www.se7ensins.com/forums/threads/does-anyone-know-if-there%E2%80%99s-a-mod-for-playing-as-the-joker-in-arkham-city-or-even-if-i-could-get-a-mesh-mod-to-work-on-a-rgh-jtag-xbox-360-iso-file.1835862/
