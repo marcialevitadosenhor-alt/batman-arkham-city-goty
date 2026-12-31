@@ -8,33 +8,36 @@ def ler(path):
     d = open(path, 'rb').read()
     e = '>' if d[:4] == bytes.fromhex('9e2a83c1') else '<'
     u = lambda b, o, f: struct.unpack_from(e + f, b, o)
-    first = d.find(d[:4], 4)
-    for o in range(40, first):
-        flag, n = u(d, o, 'II')
-        if flag in (1, 2, 4) and 0 < n < 200 and o + 8 + 16 * n <= first and u(d, o + 16, 'i')[0] == first:
-            break
+    if not u(d, 16 + abs(u(d, 12, 'i')[0]), 'I')[0] & 0x02000000:
+        flag, b = 0, d  # pacote sem compressao
     else:
-        raise ValueError('tabela de blocos nao encontrada')
-    chunks = [u(d, o + 8 + 16 * i, '4i') for i in range(n)]
-    b = bytearray(max(a + s for a, s, _, _ in chunks))
-    b[:chunks[0][0]] = d[:chunks[0][0]]
-    for uo, us, co, _ in chunks:
-        bs = u(d, co, '4i')[1]
-        nb = (us + bs - 1) // bs
-        p, out = co + 16 + 8 * nb, uo
-        for i in range(nb):
-            cs, size = u(d, co + 16 + 8 * i, '2i')
-            raw = d[p:p + cs]
-            if flag == 4:
-                r = lzx.decompress(raw, size)
-            elif flag == 2:
-                import lzallright
-                r = lzallright.LZOCompressor().decompress(raw, size)
-            else:
-                r = zlib.decompress(raw)
-            assert len(r) == size
-            b[out:out + size] = r
-            p, out = p + cs, out + size
+        first = d.find(d[:4], 4)
+        for o in range(40, first):
+            flag, n = u(d, o, 'II')
+            if flag in (1, 2, 4) and 0 < n < 200 and o + 8 + 16 * n <= first and u(d, o + 16, 'i')[0] == first:
+                break
+        else:
+            raise ValueError('tabela de blocos nao encontrada')
+        chunks = [u(d, o + 8 + 16 * i, '4i') for i in range(n)]
+        b = bytearray(max(a + s for a, s, _, _ in chunks))
+        b[:chunks[0][0]] = d[:chunks[0][0]]
+        for uo, us, co, _ in chunks:
+            bs = u(d, co, '4i')[1]
+            nb = (us + bs - 1) // bs
+            p, out = co + 16 + 8 * nb, uo
+            for i in range(nb):
+                cs, size = u(d, co + 16 + 8 * i, '2i')
+                raw = d[p:p + cs]
+                if flag == 4:
+                    r = lzx.decompress(raw, size)
+                elif flag == 2:
+                    import lzallright
+                    r = lzallright.LZOCompressor().decompress(raw, size)
+                else:
+                    r = zlib.decompress(raw)
+                assert len(r) == size
+                b[out:out + size] = r
+                p, out = p + cs, out + size
     b = bytes(b)
     ver, lic = u(b, 4, 'HH') if e == '<' else u(b, 4, 'HH')[::-1]
     h = 16 + u(b, 12, 'i')[0]
@@ -60,7 +63,7 @@ def ler(path):
         p += 72 + 4 * gen
         cont[classe] += 1
     return dict(plataforma='Xbox 360' if e == '>' else 'PC', versao=(ver, lic),
-                compressao={1: 'zlib', 2: 'LZO', 4: 'LZX'}[flag], objetos=cont,
+                compressao={0: 'nenhuma', 1: 'zlib', 2: 'LZO', 4: 'LZX'}[flag], objetos=cont,
                 dados=b, ordem=e, nomes=names, imports=imps, exports=exports)
 
 if __name__ == '__main__':

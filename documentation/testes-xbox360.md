@@ -30,3 +30,10 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - **Passou se:** o jogo inicia, a Mulher-Gato carrega com aparência normal e não trava.
 - **Se falhar:** restaurar o original. Causas possíveis [H]: o jogo exige compressão, ou há um índice de tamanhos (`Xbox360TOC.txt`) que precisa ser atualizado.
 - **Resultado:** "A" (funcionou normalmente), relatado pelo responsável em 30/12/2026. Falta confirmar que o jogo leu o arquivo regravado (local da troca e tamanho do arquivo no console).
+
+## Teste 02 — corpo do Coringa no lugar da roupa padrão da Mulher-Gato
+- **Arquivo:** `Playable_Catwoman_Std_SF.xxx` gerado por `scripts/trocar_malha.py` a partir de `CV_Clayface_Joker.xxx` (2.086.500 bytes).
+- **Condição:** o teste 01 precisa estar confirmado (arquivo de 1.719.022 bytes na pasta usada pelo jogo); isso ainda não foi confirmado.
+- **Hipóteses:** campos 0x2c/0x30 = cabeça/corpo; sem ragdoll; ossos compatíveis o bastante com as animações da Mulher-Gato; tabelas no fim do arquivo aceitas pelo console.
+- **Riscos:** travar ao carregar, travar ao ser derrotado (sem ragdoll), deformação.
+- **Resultado:** ainda não testado.

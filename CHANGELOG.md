@@ -13,3 +13,4 @@
 - Analisados Bio_Joker e Bio_Joker1: sem modelo 3D.
 - Pesquisa de repositórios públicos (documentation/referencias.md).
 - Localizado o modelo do Coringa do console (CV_Clayface_Joker) e comparado com o mod.
+- Teste 02 preparado (scripts/trocar_malha.py); leitor aceita pacotes sem compressão. Não testado no console.
