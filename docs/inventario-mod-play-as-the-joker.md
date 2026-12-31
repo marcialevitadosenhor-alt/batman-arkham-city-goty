@@ -62,3 +62,15 @@ O ZIP contém pacotes binários e patches de um mod de terceiros e pode incluir 
 5. Manter testes em cópia de trabalho e preservar os arquivos originais.
 
 **Compatibilidade Xbox 360: não confirmada.**
+
+
+## Instruções confirmadas no Read Me original
+
+O README do pacote informa que a instalação para PC exige o **TFC Installer**. O procedimento descrito é aplicar a pasta `BmGame`, selecionar a pasta do jogo como Game folder e a pasta `Joker Patch` como Mod folder no instalador. Depois, o README manda editar `BmGame/Config/PC/PCGame.ini`, na seção `[BmGame.RPlayerController]`, acrescentando duas entradas de seleção:
+
+```ini
++PlayableCharactersV2=(BaseId=4, Id=0, Name="Joker", bBad=false, Mask=0)
++PlayableCharactersV2=(BaseId=4, Id=1, Name="Joker_Sick", bBad=false, Mask=0)
+```
+
+Essas instruções são explicitamente voltadas ao fluxo de instalação do mod no **PC**. Não devem ser copiadas para a instalação Xbox 360 sem descobrir primeiro se o console usa a mesma estrutura/configuração. O uso de `CookedPCConsole` nos nomes de diretório, por si só, não comprova compatibilidade com o executável ou os pacotes do Xbox 360.
