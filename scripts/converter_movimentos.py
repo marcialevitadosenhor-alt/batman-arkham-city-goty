@@ -113,22 +113,22 @@ def conjunto(r, nome):
     return ex[i], seqs, ossos, lista
 
 
-def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False):
+def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False, pares=None):
     """Grava o pacote sem compressão, sem mudar o cabeçalho, os nomes nem o tamanho: só os objetos entre
     a primeira e a última animação alterada são reacomodados dentro do mesmo espaço."""
     rm, rx = inv.ler(mod), inv.ler(base)
     arq = bytearray(regravar(base)[0])
-    _, seqs_m, ossos_m, _ = conjunto(rm, origem_nome)
-    _, seqs_x, ossos_x, _ = conjunto(rx, destino_nome)
-    # ossos que o Batman não tem ficam fora do mapa; nenhuma animação trocada pode usá-los
-    mapa = {i: ossos_x.index(o) for i, o in enumerate(ossos_m) if o in ossos_x}
-
     novos = {}
-    for n in sorted(seqs_m.keys() & seqs_x.keys()):
-        x = seqs_x[n]
-        dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
-        if dados != x['dados']:
-            novos[x['entrada']] = (n, dados)
+    for origem_nome, destino_nome in pares or [(origem_nome, destino_nome)]:
+        _, seqs_m, ossos_m, _ = conjunto(rm, origem_nome)
+        _, seqs_x, ossos_x, _ = conjunto(rx, destino_nome)
+        # ossos que o Batman não tem ficam fora do mapa; nenhuma animação trocada pode usá-los
+        mapa = {i: ossos_x.index(o) for i, o in enumerate(ossos_m) if o in ossos_x}
+        for n in sorted(seqs_m.keys() & seqs_x.keys()):
+            x = seqs_x[n]
+            dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
+            if dados != x['dados']:
+                novos[x['entrada']] = (n, dados)
 
     if sem_mover:
         # só as animações que cabem no lugar da original; nenhum objeto muda de posição
@@ -173,7 +173,10 @@ if __name__ == '__main__':
     mod, base, saida = sys.argv[1:4]
     sem_mover = '--sem-mover' in sys.argv
     reduzir = '--reduzir' in sys.argv
+    # ex.: --conjuntos=JK_Movement:BM_Movement,JK_Attack:BM_Attack
+    pares = [tuple(p.split(':')) for a in sys.argv if a.startswith('--conjuntos=')
+             for p in a.split('=', 1)[1].split(',')]
     assert saida not in (mod, base)
-    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir)
+    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir, pares=pares)
     print(len(feitas), 'movimentos trocados;', len(faixa), 'objetos na faixa; sobra', folga, 'bytes')
     print(' '.join(feitas))

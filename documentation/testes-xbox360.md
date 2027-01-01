@@ -138,3 +138,9 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ### Resultado do teste 15
 - **Funcionou:** andar e correr mudaram e ficaram bons no modo desafio (relato do responsável). É o primeiro movimento do Coringa confirmado no console.
 - Não avaliado: modo história e golpes.
+
+## Teste 16: movimentos e golpes corpo a corpo
+- Teste 15 mais 14 sequências de `JK_Attack` no `BM_Attack` (`--conjuntos=JK_Movement:BM_Movement,JK_Attack:BM_Attack`). 5 golpes com menos quadros-chave.
+- Os momentos de impacto e som continuam os do Batman; podem não coincidir com o gesto do Coringa.
+- Não convertidos: 12 golpes sem equivalente, finalizações furtivas, Beatdown, armas e cartas.
+- Resultado: pendente.
