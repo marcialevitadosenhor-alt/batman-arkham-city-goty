@@ -113,7 +113,7 @@ def conjunto(r, nome):
     return ex[i], seqs, ossos, lista
 
 
-def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False, pares=None, variantes=()):
+def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False, pares=None, variantes=(), furtivas=False):
     """Grava o pacote sem compressão, sem mudar o cabeçalho, os nomes nem o tamanho: só os objetos entre
     a primeira e a última animação alterada são reacomodados dentro do mesmo espaço."""
     rm, rx = inv.ler(mod), inv.ler(base)
@@ -147,6 +147,22 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
             fonte = fontes[k % len(fontes)]
             novos[x['entrada']] = (n, juntar(seqs_m[fonte]['dados'], rm['nomes'], x['dados'],
                                              rx['nomes'], rx['nomes'].index, mapa))
+
+    # finalizações: Batman e inimigo recebem o mesmo par do Coringa em todas as versões
+    if furtivas:
+        assert sem_mover and reduzir
+        for origem_nome, destino_nome in (('JK_PredAttack', 'BM_PredAttack'), ('TG_JK_PredAttack', 'TG_BM_PredAttack')):
+            _, seqs_m, ossos_m, _ = conjunto(rm, origem_nome)
+            _, seqs_x, ossos_x, _ = conjunto(rx, destino_nome)
+            mapa = {i: ossos_x.index(o) for i, o in enumerate(ossos_m) if o in ossos_x}
+            for n, x in seqs_x.items():
+                v = re.fullmatch(r'Silent_Takedown_(Back|Front)_0(\d)(_Quick)?', n)
+                if not v:
+                    continue
+                numero = (int(v[2]) - 1) % 2 + 1 if v[1] == 'Back' else 1
+                fonte = 'Silent_Takedown_%s_0%d' % (v[1], numero)
+                novos[x['entrada']] = (n, juntar(seqs_m[fonte]['dados'], rm['nomes'], x['dados'],
+                                                 rx['nomes'], rx['nomes'].index, mapa))
 
     if sem_mover:
         # só as animações que cabem no lugar da original; nenhum objeto muda de posição
@@ -197,6 +213,7 @@ if __name__ == '__main__':
     variantes = [tuple(p.split(':')) for a in sys.argv if a.startswith('--variantes=')
                  for p in a.split('=', 1)[1].split(',')]
     assert saida not in (mod, base)
-    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir, pares=pares, variantes=variantes)
+    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir, pares=pares, variantes=variantes,
+                                   furtivas='--furtivas' in sys.argv)
     print(len(feitas), 'movimentos trocados;', len(faixa), 'objetos na faixa; sobra', folga, 'bytes')
     print(' '.join(feitas))

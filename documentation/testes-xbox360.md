@@ -171,3 +171,11 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ### Resultado do teste 19
 - **Funcionou:** o Coringa apareceu no lugar do Batman e se mexe bem, no modo desafio (relato do responsável).
 - Ainda não relatado: comportamento ao tomar dano, ao planar e as finalizações furtivas (teste 18).
+
+### Resultado do teste 18
+- As finalizações furtivas pareceram iguais às do Batman (relato do responsável).
+
+## Teste 20: todas as versões das finalizações silenciosas
+- `--furtivas`: Silent_Takedown Back_01 a 06 e Front_01/02, normais e rápidas, no Batman e no inimigo, mais os golpes e movimentos.
+- Finalizações de parapeito, aéreas, de tubulação e através da parede não têm equivalente no mod.
+- Resultado: pendente.
