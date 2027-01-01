@@ -20,7 +20,7 @@ def blocos_originais(d, o, n):
             p += cs
     return mapa
 
-def comprimir(base, montado):
+def comprimir(base, montado, forcar=()):
     d, m = open(base, 'rb').read(), open(montado, 'rb').read()
     u = lambda o, f: struct.unpack_from('>' + f, d, o)
     first = d.find(d[:4], 4)
@@ -45,7 +45,7 @@ def comprimir(base, montado):
     def bloco(ini, fim):
         # conteúdo igual ao do original: reaproveita os bytes comprimidos do próprio jogo
         velho = antigos.get((ini, fim - ini))
-        if velho is not None and original[ini:fim] == m[ini:fim]:
+        if velho is not None and original[ini:fim] == m[ini:fim] and ini not in forcar:
             return velho
         return compactar(m[ini:fim])
 

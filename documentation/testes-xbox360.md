@@ -102,3 +102,11 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - Só `Playable_Batman_SF.xxx`, com 12124160 bytes (mesmo do original): usar o `Xbox360TOC.txt` anterior ao teste 10.
 - As 18 animações ficam no espaço original; nomes, lista de ossos e `TotalHeaderSize` inalterados. Blocos conferidos com libmspack.
 - Resultado: pendente.
+
+### Resultado do teste 11
+- Continuou travando; com os arquivos originais o Batman voltou ao normal (relato do responsável).
+
+## Teste 12: controle da compressão
+- Conteúdo idêntico ao original; só 3 blocos recomprimidos pelo nosso compactador. 12124160 bytes, com o `Xbox360TOC.txt` anterior ao teste 10.
+- Se travar: o problema está na compressão. Se carregar: está nas animações ou no reposicionamento dos objetos.
+- Resultado: pendente.
