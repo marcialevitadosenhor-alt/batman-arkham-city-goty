@@ -134,3 +134,7 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - `converter_movimentos.py --sem-mover --reduzir`: Run_Forward, Walk_Forward, Land_To_Run e Turn_Left_180 com menos quadros-chave (18, 19, 21 e 27) para caber no lugar.
 - `reduzir_animacao.py` reconstrói as 1123 animações originais sem diferença quando não há redução.
 - Resultado: pendente.
+
+### Resultado do teste 15
+- **Funcionou:** andar e correr mudaram e ficaram bons no modo desafio (relato do responsável). É o primeiro movimento do Coringa confirmado no console.
+- Não avaliado: modo história e golpes.
