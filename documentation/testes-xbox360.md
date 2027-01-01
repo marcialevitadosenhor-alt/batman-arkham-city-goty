@@ -73,3 +73,9 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ## Resultado do teste 05 e teste 06
 - Teste 05 (mesmo tamanho, LZX próprio) travou (relato do responsável).
 - Teste 06: arquivo original com 1 byte alterado na área de preenchimento final. Se travar, há verificação de integridade (ou problema na cópia); se carregar, o problema está no fluxo gerado pelo nosso compactador.
+
+## Conferência independente e teste 07
+- Testes 04 e 05 travaram; o teste 06 (1 byte alterado) carregou (relatos do responsável).
+- [V] O descompactador libmspack lê os fluxos dos testes 04 e 05 sem erro.
+- [V] Os blocos originais analisados terminam com 9 bytes extras; os nossos tinham 5.
+- Teste 07: igual ao 05, com 9 bytes no fim de cada bloco [H: pode ser a causa]. Não testado.

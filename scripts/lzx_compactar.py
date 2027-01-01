@@ -247,4 +247,4 @@ def compactar(d):
         b.alinhar()
         u, c = fim - ini, len(b.o)
         saida += (struct.pack('>H', c) if u == 32768 else b'\xff' + struct.pack('>HH', u, c)) + b.o
-    return bytes(saida) + bytes(5)
+    return bytes(saida) + bytes(9)  # todos os blocos originais vistos terminam com 9 bytes
