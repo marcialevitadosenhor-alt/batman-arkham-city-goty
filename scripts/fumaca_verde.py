@@ -2,8 +2,8 @@
 """Fumaça verde do Coringa com peças que já existem em Playable_Batman_SF (Xbox 360). Experimental.
 
 Aplica-se sobre a saída (sem compressão) de converter_movimentos.py:
-- pinta de verde a fumaça fx_muzzle_Smokeonly_p (usada pelo jogo no disparo de arpão);
-- reaproveita um RAnimNotify_SpawnParticleFX (mão direita) para disparar essa fumaça;
+- pinta de verde a fumaça BMSmokeBomb_P (a bomba de fumaça do Batman);
+- reaproveita um RAnimNotify_SpawnParticleFX, sem ponto fixo no corpo, para disparar essa fumaça;
 - acrescenta o evento ao atordoamento com a capa e às finalizações pela frente.
 Uso: python fumaca_verde.py original.xxx convertido_sem_compressao.xxx saida.xxx"""
 import struct, sys
@@ -44,7 +44,7 @@ def aplicar(original, convertido, saida, fracao_spray=FRACAO_SPRAY):
     N, ex = r['nomes'], cm.exportacoes(r)
     espaco = {x['entrada']: x['tamanho'] for x in cm.exportacoes(ro)}
     indice = lambda classe, nome: next(i + 1 for i, x in enumerate(ex) if x['classe'] == classe and x['nome'] == nome)
-    fumaca = indice('ParticleSystem', 'fx_muzzle_Smokeonly_p')
+    fumaca = indice('ParticleSystem', 'BMSmokeBomb_P')
 
     # 1. cor (e transparência) da fumaça
     def pertence(k):
@@ -67,22 +67,17 @@ def aplicar(original, convertido, saida, fracao_spray=FRACAO_SPRAY):
         return None
 
     pintados = 0
+    modulos = {'ParticleModuleColorOverLife': 'ColorOverLife', 'ParticleModuleColor': 'StartColor'}
     for i, x in enumerate(ex):
-        if x['classe'] != 'ParticleModuleColorOverLife' or not pertence(i + 1):
+        if x['classe'] not in modulos or not pertence(i + 1):
             continue
-        t = tabela(x, 'ColorOverLife')
-        if t:
+        t = tabela(x, modulos[x['classe']])
+        if t and (t[1] - 2) % 3 == 0:
             ini, q = t
-            assert (q - 2) % 3 == 0
             struct.pack_into('>2f', arq, ini, min(VERDE), max(VERDE))
             for k in range(2, q, 3):
                 struct.pack_into('>3f', arq, ini + 4 * k, *VERDE)
             pintados += 1
-        t = tabela(x, 'AlphaOverLife')
-        if t:
-            ini, q = t
-            valores = [min(1.0, v * 5) for v in struct.unpack_from('>%df' % q, arq, ini)]
-            struct.pack_into('>%df' % q, arq, ini, *valores)
     assert pintados
 
     # 2. o evento de "FloorKO_Attack_Front" passa a ser a fumaça; aquela finalização usa o evento igual
@@ -96,8 +91,9 @@ def aplicar(original, convertido, saida, fracao_spray=FRACAO_SPRAY):
     face = indice('ParticleSystem', 'fx_facePunchonFloor_p')
     x = ex[gas - 1]
     assert x['dados'].count(struct.pack('>i', face)) == 1
-    p = x['offset'] + x['dados'].index(struct.pack('>i', face))
-    struct.pack_into('>i', arq, p, fumaca)
+    dados = x['dados'][:4] + struct.pack('>HHi', 0x10, 0x3c, fumaca) + bytes(2)
+    struct.pack_into('>i', arq, x['entrada'] + 36, len(dados))
+    arq[x['offset']:x['offset'] + x['tamanho']] = dados + bytes(x['tamanho'] - len(dados))
     s = pred['FloorKO_Attack_Front']
     d = s['dados']
     assert d.count(struct.pack('>HHi', 0x10, 4, gas)) == 1

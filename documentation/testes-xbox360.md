@@ -188,3 +188,11 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - É uma substituta: o efeito do mod (`fx_JokerSpray_p`) usa materiais compilados para PC. O mod não tem esse evento no ataque de capa em `JK_Attack`; o momento ali (30% da animação) foi escolhido.
 - Efeito colateral: a fumaça do disparo de arpão fica verde.
 - Resultado: pendente.
+
+### Resultado do teste 21
+- Carregou, sem fumaça (relato do responsável). Causa provável: o ponto `RightHandPunchFX` não foi encontrado nos modelos disponíveis.
+
+## Teste 22: bomba de fumaça verde
+- `BMSmokeBomb_P` pintada de verde, disparada sem ponto fixo no corpo, nos mesmos momentos.
+- Efeito colateral: a bomba de fumaça do Batman fica verde.
+- Resultado: pendente.
