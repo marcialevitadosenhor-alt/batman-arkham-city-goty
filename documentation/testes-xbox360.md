@@ -88,3 +88,8 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - O Coringa não volta a ser a Mulher-Gato; as versões com dano não precisaram ser trocadas (teste 09 não enviado).
 - Único problema observado: o chicote fica rígido.
 - [H] O corpo original (`Catwoman_Whip_Skin`) tem partes do chicote que o corpo do Coringa não tem.
+
+## Teste 10: movimentos do Coringa no Batman
+- Arquivos: `Playable_Batman_SF.xxx` (12255232 bytes) e `Xbox360TOC.txt`. Guardar cópia dos originais.
+- Verificar no modo desafio, com o Batman: andar, correr, virar, cair.
+- Resultado: pendente.

@@ -3,7 +3,22 @@
 base do qual ele saiu. Completa o arquivo ate um multiplo de 32 KB.
 Uso: python comprimir_pacote.py base_original.xxx montado.xxx saida.xxx"""
 import struct, sys
+import inventario_upk as inv
 from lzx_compactar import compactar
+
+def blocos_originais(d, o, n):
+    """Blocos comprimidos do pacote base: (posição, tamanho) descomprimidos -> bytes comprimidos."""
+    mapa = {}
+    for i in range(n):
+        uo, us, co, _ = struct.unpack_from('>4i', d, o + 8 + 16 * i)
+        bs = struct.unpack_from('>i', d, co + 4)[0]
+        nb = (us + bs - 1) // bs
+        p = co + 16 + 8 * nb
+        for k in range(nb):
+            cs, size = struct.unpack_from('>2i', d, co + 16 + 8 * k)
+            mapa[uo + k * bs, size] = d[p:p + cs]
+            p += cs
+    return mapa
 
 def comprimir(base, montado):
     d, m = open(base, 'rb').read(), open(montado, 'rb').read()
@@ -25,8 +40,17 @@ def comprimir(base, montado):
     p = 16 + struct.unpack_from('>i', m, 12)[0]
     struct.pack_into('>I', cab, p, struct.unpack_from('>I', cab, p)[0] | 0x02000000)
     arq = cab
+    antigos, original = blocos_originais(d, o, n), inv.ler(base)['dados']
+
+    def bloco(ini, fim):
+        # conteúdo igual ao do original: reaproveita os bytes comprimidos do próprio jogo
+        velho = antigos.get((ini, fim - ini))
+        if velho is not None and original[ini:fim] == m[ini:fim]:
+            return velho
+        return compactar(m[ini:fim])
+
     for i, (uo, us) in enumerate(faixas):
-        blocos = [compactar(m[uo + k:uo + min(k + 131072, us)]) for k in range(0, us, 131072)]
+        blocos = [bloco(uo + k, uo + min(k + 131072, us)) for k in range(0, us, 131072)]
         tabela = b''.join(struct.pack('>2i', len(x), min(131072, us - k * 131072)) for k, x in enumerate(blocos))
         pos = len(arq)
         arq += d[:4] + struct.pack('>3i', 131072, sum(map(len, blocos)), us) + tabela + b''.join(blocos)
@@ -34,7 +58,6 @@ def comprimir(base, montado):
     return bytes(arq) + bytes(-len(arq) % 32768), m, inicio
 
 if __name__ == '__main__':
-    import inventario_upk as inv
     base, montado, saida = sys.argv[1:4]
     assert saida not in (base, montado)
     novo, m, inicio = comprimir(base, montado)
