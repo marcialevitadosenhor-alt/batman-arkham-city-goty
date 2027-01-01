@@ -69,3 +69,7 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ## Resultado do teste 04 e teste 05
 - Original carrega no desafio; teste 04 (LZX sem compactação, tamanho maior) travou (relato do responsável).
 - Teste 05: LZX compactado (`scripts/lzx_compactar.py`), mesmo conteúdo e mesmo tamanho do original (458752 bytes). Usa o `Xbox360TOC.txt` original. Verificado com nosso descompactador; não testado no console.
+
+## Resultado do teste 05 e teste 06
+- Teste 05 (mesmo tamanho, LZX próprio) travou (relato do responsável).
+- Teste 06: arquivo original com 1 byte alterado na área de preenchimento final. Se travar, há verificação de integridade (ou problema na cópia); se carregar, o problema está no fluxo gerado pelo nosso compactador.
