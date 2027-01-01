@@ -42,3 +42,8 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - `Playable_Catwoman_SF.xxx`: 14.800 objetos; define o personagem (`RAddContentPlayerCharacter`, classe `RPawnPlayerCatwoman`, equipamentos).
 - Não tem a malha do corpo (só chicote, bolas e estrepes). [H] O corpo vem de `Playable_Catwoman_Std_SF` ou do pacote da roupa selecionada.
 - Pendente: roupa selecionada nos testes, limpeza de cache e onde há outras cópias do arquivo `Std`.
+
+## Análise completa de `Playable_Catwoman_SF` (01/01/2027)
+- [V] Não contém a malha do corpo; o caminho `Catwoman.Mesh.Catwoman_Whip_Skin` aparece como nome. Essa malha existe como referência no `Playable_Catwoman_Std_SF` analisado.
+- [H] A pasta onde o arquivo foi trocado pode não ser a instalação que o console executa.
+- Próximo teste: renomear temporariamente a pasta do jogo e ver se ele ainda abre.
