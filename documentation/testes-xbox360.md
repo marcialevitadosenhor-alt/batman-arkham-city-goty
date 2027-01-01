@@ -179,3 +179,6 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - `--furtivas`: Silent_Takedown Back_01 a 06 e Front_01/02, normais e rápidas, no Batman e no inimigo, mais os golpes e movimentos.
 - Finalizações de parapeito, aéreas, de tubulação e através da parede não têm equivalente no mod.
 - Resultado: pendente.
+
+### Resultado do teste 20
+- **Funcionou:** as finalizações silenciosas do Coringa apareceram e ficaram boas (relato do responsável).
