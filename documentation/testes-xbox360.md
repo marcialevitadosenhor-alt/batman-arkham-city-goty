@@ -161,3 +161,9 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 
 ## Aparência no Batman
 - `Playable_Batman_SF` não contém o modelo do personagem (só telas e equipamentos). É preciso o pacote da roupa (`Playable_Batman_Std_SF.xxx`), ainda não recebido.
+
+## Teste 19: aparência do Coringa no Batman
+- Mesma montagem do teste 08, agora para `Playable_Batman_Std_SF`: cabeça (0x2c) e corpo (0x30) do `CV_Clayface_Joker`, sem capa, sem ragdoll e sem `bUseDamageMeshes`.
+- `Xbox360TOC.txt` atualizado só na linha desse arquivo. Blocos conferidos com libmspack.
+- Riscos não verificados: ausência da capa (o jogo pode esperar por ela ao planar) e do ragdoll.
+- Resultado: pendente.
