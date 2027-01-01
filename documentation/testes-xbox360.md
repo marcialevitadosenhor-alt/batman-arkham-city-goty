@@ -56,3 +56,7 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ## Teste 01 no modo desafio (01/01/2027)
 - **Resultado:** travou (relato do responsável), mesmo sem alterar o conteúdo. O resultado "A" anterior do teste 01 não era válido.
 - [H] Causa no formato sem compressão ou no tamanho diferente (`Xbox360TOC.txt`). Falta confirmar que o original carrega no mesmo desafio.
+
+## Xbox360TOC.txt
+- [V] Registra `Playable_Catwoman_Std_SF.xxx` com 458752 bytes; o arquivo regravado tem 1719022.
+- Teste 03: arquivo do teste 01 junto com `Xbox360TOC.txt` com esse tamanho atualizado. Não testado.
