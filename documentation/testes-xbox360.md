@@ -151,3 +151,6 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ## Teste 17: todas as versões dos golpes
 - `--variantes=JK_Attack:BM_Attack`: 69 animações de ataque do Batman recebem um golpe do Coringa do mesmo tipo, mais os 18 movimentos.
 - Resultado: pendente.
+
+### Resultado do teste 17
+- **Funcionou:** os golpes do Coringa apareceram e ficaram bons no modo desafio (relato do responsável). O andar e correr continuam incluídos.
