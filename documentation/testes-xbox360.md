@@ -182,3 +182,9 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 
 ### Resultado do teste 20
 - **Funcionou:** as finalizações silenciosas do Coringa apareceram e ficaram boas (relato do responsável).
+
+## Teste 21: fumaça verde
+- `scripts/fumaca_verde.py` sobre o teste 20: fumaça do disparo de arpão (`fx_muzzle_Smokeonly_p`) pintada de verde e mais opaca, disparada da mão direita no atordoamento com a capa e nas finalizações silenciosas pela frente.
+- É uma substituta: o efeito do mod (`fx_JokerSpray_p`) usa materiais compilados para PC. O mod não tem esse evento no ataque de capa em `JK_Attack`; o momento ali (30% da animação) foi escolhido.
+- Efeito colateral: a fumaça do disparo de arpão fica verde.
+- Resultado: pendente.

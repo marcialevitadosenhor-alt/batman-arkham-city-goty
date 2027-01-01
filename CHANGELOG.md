@@ -40,3 +40,4 @@
 - 01/01/2027: teste 19 confirmado no console: visual do Coringa no Batman, com os movimentos.
 - 01/01/2027: teste 18 sem diferença; teste 20 troca todas as versões das finalizações silenciosas (não testado).
 - 01/01/2027: teste 20 confirmado no console: finalizações silenciosas. Versão atual: visual (teste 19) + movimentos, golpes e finalizações (teste 20).
+- 01/01/2027: teste 21 preparado com fumaça verde (não testado).
