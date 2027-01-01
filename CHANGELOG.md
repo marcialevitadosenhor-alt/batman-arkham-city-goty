@@ -37,3 +37,4 @@
 - 01/01/2027: teste 17 confirmado no console: golpes corpo a corpo e movimentos do Coringa no Batman.
 - 01/01/2027: teste 18 preparado com as finalizações furtivas (não testado).
 - 01/01/2027: teste 19 preparado com o visual do Coringa no Batman (não testado).
+- 01/01/2027: teste 19 confirmado no console: visual do Coringa no Batman, com os movimentos.

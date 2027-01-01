@@ -167,3 +167,7 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - `Xbox360TOC.txt` atualizado só na linha desse arquivo. Blocos conferidos com libmspack.
 - Riscos não verificados: ausência da capa (o jogo pode esperar por ela ao planar) e do ragdoll.
 - Resultado: pendente.
+
+### Resultado do teste 19
+- **Funcionou:** o Coringa apareceu no lugar do Batman e se mexe bem, no modo desafio (relato do responsável).
+- Ainda não relatado: comportamento ao tomar dano, ao planar e as finalizações furtivas (teste 18).
