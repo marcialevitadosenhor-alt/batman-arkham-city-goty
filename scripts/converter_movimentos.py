@@ -112,7 +112,7 @@ def conjunto(r, nome):
     return ex[i], seqs, ossos, lista
 
 
-def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement'):
+def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False):
     """Grava o pacote sem compressão, sem mudar o cabeçalho, os nomes nem o tamanho: só os objetos entre
     a primeira e a última animação alterada são reacomodados dentro do mesmo espaço."""
     rm, rx = inv.ler(mod), inv.ler(base)
@@ -128,6 +128,19 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
         dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
         if dados != x['dados']:
             novos[x['entrada']] = (n, dados)
+
+    if sem_mover:
+        # só as animações que cabem no lugar da original; nenhum objeto muda de posição
+        feitas = []
+        for x in exportacoes(rx):
+            n, dados = novos.get(x['entrada'], (None, None))
+            if n and len(dados) <= x['tamanho']:
+                struct.pack_into('>i', arq, x['entrada'] + 36, len(dados))
+                arq[x['offset']:x['offset'] + x['tamanho']] = dados + bytes(x['tamanho'] - len(dados))
+                feitas.append(n)
+        assert len(arq) == len(rx['dados'])
+        open(saida, 'wb').write(arq)
+        return sorted(feitas), [], 0
 
     ex = sorted(exportacoes(rx), key=lambda x: x['offset'])
     alterados = [i for i, x in enumerate(ex) if x['entrada'] in novos]
@@ -150,7 +163,8 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
 
 if __name__ == '__main__':
     mod, base, saida = sys.argv[1:4]
+    sem_mover = '--sem-mover' in sys.argv
     assert saida not in (mod, base)
-    feitas, faixa, folga = montar(mod, base, saida)
+    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover)
     print(len(feitas), 'movimentos trocados;', len(faixa), 'objetos na faixa; sobra', folga, 'bytes')
     print(' '.join(feitas))

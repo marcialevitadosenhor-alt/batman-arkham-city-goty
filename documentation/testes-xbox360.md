@@ -110,3 +110,11 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - Conteúdo idêntico ao original; só 3 blocos recomprimidos pelo nosso compactador. 12124160 bytes, com o `Xbox360TOC.txt` anterior ao teste 10.
 - Se travar: o problema está na compressão. Se carregar: está nas animações ou no reposicionamento dos objetos.
 - Resultado: pendente.
+
+### Resultado do teste 12
+- Carregou e o Batman ficou normal (relato do responsável): a recompressão dos blocos não é a causa.
+
+## Teste 13: animações sem mover objetos
+- 14 das 18 animações, cada uma no lugar da original (`converter_movimentos.py --sem-mover`). Fora: Land_To_Run, Run_Forward, Turn_Left_180, Walk_Forward.
+- Se carregar: o problema do teste 11 estava no reposicionamento ou em uma dessas 4. Se travar: está nos dados das animações.
+- Resultado: pendente.
