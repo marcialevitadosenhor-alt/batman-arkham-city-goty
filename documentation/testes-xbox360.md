@@ -79,3 +79,7 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - [V] O descompactador libmspack lê os fluxos dos testes 04 e 05 sem erro.
 - [V] Os blocos originais analisados terminam com 9 bytes extras; os nossos tinham 5.
 - Teste 07: igual ao 05, com 9 bytes no fim de cada bloco [H: pode ser a causa]. Não testado.
+
+## Teste 07 e teste 08
+- Teste 07 carregou no modo desafio (relato do responsável): o console aceita pacote comprimido pelo nosso compactador.
+- Teste 08: montagem do teste 02 (malha do Coringa no registro da roupa padrão) comprimida com `scripts/comprimir_pacote.py`; 688128 bytes, com `Xbox360TOC.txt` atualizado. Conferido com libmspack; não testado no console.

@@ -22,3 +22,4 @@
 - Adicionado scripts/analisar.py: resumo em texto para analisar sem enviar o arquivo do jogo.
 - Teste 04 preparado (scripts/recomprimir.py).
 - Teste 05: compactador LZX próprio; pacote regravado no tamanho original.
+- Teste 07 carregou no console. Preparado o teste 08 (Coringa) com scripts/comprimir_pacote.py.
