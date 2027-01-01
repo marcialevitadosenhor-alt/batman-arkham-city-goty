@@ -154,3 +154,10 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 
 ### Resultado do teste 17
 - **Funcionou:** os golpes do Coringa apareceram e ficaram bons no modo desafio (relato do responsável). O andar e correr continuam incluídos.
+
+## Teste 18: finalizações furtivas
+- Teste 17 mais 5 finalizações do Coringa (`JK_PredAttack`) e as 5 reações dos inimigos (`TG_JK_PredAttack`). 97 animações alteradas, nenhum objeto movido.
+- Resultado: pendente.
+
+## Aparência no Batman
+- `Playable_Batman_SF` não contém o modelo do personagem (só telas e equipamentos). É preciso o pacote da roupa (`Playable_Batman_Std_SF.xxx`), ainda não recebido.
