@@ -144,3 +144,10 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - Os momentos de impacto e som continuam os do Batman; podem não coincidir com o gesto do Coringa.
 - Não convertidos: 12 golpes sem equivalente, finalizações furtivas, Beatdown, armas e cartas.
 - Resultado: pendente.
+
+### Resultado do teste 16
+- Os golpes pareceram iguais aos do Batman (relato do responsável). Provável motivo: o jogo alterna entre várias versões de cada golpe e só 14 de 79 tinham sido trocadas.
+
+## Teste 17: todas as versões dos golpes
+- `--variantes=JK_Attack:BM_Attack`: 69 animações de ataque do Batman recebem um golpe do Coringa do mesmo tipo, mais os 18 movimentos.
+- Resultado: pendente.

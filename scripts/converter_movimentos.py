@@ -7,7 +7,7 @@ continuam os do Batman. A lista de ossos, a tabela de nomes e o tamanho do pacot
 
 Uso: python converter_movimentos.py Playable_Joker_SF.upk Playable_Batman_SF.xxx saida_sem_compressao.xxx
 Depois: python comprimir_pacote.py Playable_Batman_SF.xxx saida_sem_compressao.xxx saida_final.xxx"""
-import struct, sys
+import re, struct, sys
 import animzip
 import reduzir_animacao
 import inventario_upk as inv
@@ -113,7 +113,7 @@ def conjunto(r, nome):
     return ex[i], seqs, ossos, lista
 
 
-def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False, pares=None):
+def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False, pares=None, variantes=()):
     """Grava o pacote sem compressão, sem mudar o cabeçalho, os nomes nem o tamanho: só os objetos entre
     a primeira e a última animação alterada são reacomodados dentro do mesmo espaço."""
     rm, rx = inv.ler(mod), inv.ler(base)
@@ -129,6 +129,24 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
             dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
             if dados != x['dados']:
                 novos[x['entrada']] = (n, dados)
+
+    # golpes: o jogo alterna entre várias versões (_01, _02...); todas recebem um golpe do mesmo tipo
+    for origem_nome, destino_nome in variantes:
+        assert sem_mover and reduzir
+        _, seqs_m, ossos_m, _ = conjunto(rm, origem_nome)
+        _, seqs_x, ossos_x, _ = conjunto(rx, destino_nome)
+        mapa = {i: ossos_x.index(o) for i, o in enumerate(ossos_m) if o in ossos_x}
+        tipo = lambda n: re.sub(r'_\d+$', '', n)
+        usados = {}
+        for n in sorted(seqs_x):
+            fontes = [f for f in sorted(seqs_m) if tipo(f) == tipo(n)]
+            if not fontes:
+                continue
+            x, k = seqs_x[n], usados.get(tipo(n), 0)
+            usados[tipo(n)] = k + 1
+            fonte = fontes[k % len(fontes)]
+            novos[x['entrada']] = (n, juntar(seqs_m[fonte]['dados'], rm['nomes'], x['dados'],
+                                             rx['nomes'], rx['nomes'].index, mapa))
 
     if sem_mover:
         # só as animações que cabem no lugar da original; nenhum objeto muda de posição
@@ -176,7 +194,9 @@ if __name__ == '__main__':
     # ex.: --conjuntos=JK_Movement:BM_Movement,JK_Attack:BM_Attack
     pares = [tuple(p.split(':')) for a in sys.argv if a.startswith('--conjuntos=')
              for p in a.split('=', 1)[1].split(',')]
+    variantes = [tuple(p.split(':')) for a in sys.argv if a.startswith('--variantes=')
+                 for p in a.split('=', 1)[1].split(',')]
     assert saida not in (mod, base)
-    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir, pares=pares)
+    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir, pares=pares, variantes=variantes)
     print(len(feitas), 'movimentos trocados;', len(faixa), 'objetos na faixa; sobra', folga, 'bytes')
     print(' '.join(feitas))

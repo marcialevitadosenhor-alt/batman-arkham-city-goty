@@ -33,3 +33,4 @@
 - 01/01/2027: teste 14 confirmou o arquivo usado; teste 15 preparado (scripts/reduzir_animacao.py).
 - 01/01/2027: teste 15 confirmado no console: movimentos do Coringa no Batman (modo desafio).
 - 01/01/2027: teste 16 preparado com os golpes corpo a corpo do Coringa (não testado).
+- 01/01/2027: teste 16 sem diferença visível; teste 17 troca todas as versões dos golpes (não testado).
