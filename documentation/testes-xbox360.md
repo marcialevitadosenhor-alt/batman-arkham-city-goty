@@ -93,3 +93,12 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - Arquivos: `Playable_Batman_SF.xxx` (12255232 bytes) e `Xbox360TOC.txt`. Guardar cópia dos originais.
 - Verificar no modo desafio, com o Batman: andar, correr, virar, cair.
 - Resultado: pendente.
+
+### Resultado do teste 10
+- Travou em tela preta; foi preciso reiniciar o console (relato do responsável).
+- Causa provável (não comprovada): o montador gravou no `TotalHeaderSize` o tamanho do arquivo inteiro (de 1502289 para 21666021).
+
+## Teste 11: movimentos sem mudar o cabeçalho
+- Só `Playable_Batman_SF.xxx`, com 12124160 bytes (mesmo do original): usar o `Xbox360TOC.txt` anterior ao teste 10.
+- As 18 animações ficam no espaço original; nomes, lista de ossos e `TotalHeaderSize` inalterados. Blocos conferidos com libmspack.
+- Resultado: pendente.

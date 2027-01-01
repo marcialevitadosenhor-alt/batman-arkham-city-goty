@@ -3,7 +3,7 @@
 Batman (BM_Movement) em Playable_Batman_SF.xxx do Xbox 360. Experimental.
 
 Troca só os dados de movimento e os valores numéricos; eventos (sons, passos) e opções de colisão
-continuam os do Batman. Os ossos do casaco do Coringa entram no fim da lista de ossos do conjunto.
+continuam os do Batman. A lista de ossos, a tabela de nomes e o tamanho do pacote não mudam.
 
 Uso: python converter_movimentos.py Playable_Joker_SF.upk Playable_Batman_SF.xxx saida_sem_compressao.xxx
 Depois: python comprimir_pacote.py Playable_Batman_SF.xxx saida_sem_compressao.xxx saida_final.xxx"""
@@ -56,6 +56,7 @@ def remapear_ossos(bloco, mapa):
         _, ossos, _, info, _ = struct.unpack_from('>BBHii', bloco, p)
         for k in range(info, info + ossos):
             if k not in feitos:
+                assert bloco[k] in mapa, 'a animação usa um osso que o Batman não tem'
                 s[k] = mapa[bloco[k]]
                 feitos.add(k)
     return bytes(s)
@@ -112,66 +113,44 @@ def conjunto(r, nome):
 
 
 def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement'):
+    """Grava o pacote sem compressão, sem mudar o cabeçalho, os nomes nem o tamanho: só os objetos entre
+    a primeira e a última animação alterada são reacomodados dentro do mesmo espaço."""
     rm, rx = inv.ler(mod), inv.ler(base)
     arq = bytearray(regravar(base)[0])
-    b = rx['dados']
-    h = 16 + struct.unpack_from('>i', b, 12)[0]
-    nc, no = struct.unpack_from('>2i', b, h + 4)
-
-    nomes, p = [], no
-    for _ in range(nc):
-        l = struct.unpack_from('>i', b, p)[0]
-        assert l > 0
-        nomes.append((b[p + 4:p + 4 + l - 1].decode('latin1'), b[p + 4 + l:p + 12 + l]))
-        p += 12 + l
-    flags = nomes[0][1]
-
-    def indice_nome(s):
-        for i, (n, _) in enumerate(nomes):
-            if n == s:
-                return i
-        nomes.append((s, flags))
-        return len(nomes) - 1
-
     _, seqs_m, ossos_m, _ = conjunto(rm, origem_nome)
-    alvo, seqs_x, ossos_x, lista = conjunto(rx, destino_nome)
-    novos = [o for o in ossos_m if o not in ossos_x]
-    todos = ossos_x + novos
-    assert len(todos) <= 255
-    mapa = [todos.index(o) for o in ossos_m]
-    assert mapa == sorted(mapa), 'a ordem dos ossos mudaria'
+    _, seqs_x, ossos_x, _ = conjunto(rx, destino_nome)
+    # ossos que o Batman não tem ficam fora do mapa; nenhuma animação trocada pode usá-los
+    mapa = {i: ossos_x.index(o) for i, o in enumerate(ossos_m) if o in ossos_x}
 
-    def gravar(x, dados):
-        struct.pack_into('>2i', arq, x['entrada'] + 36, len(dados), len(arq))
-        arq.extend(dados)
-
-    feitas = sorted(seqs_m.keys() & seqs_x.keys())
-    for n in feitas:
+    novos = {}
+    for n in sorted(seqs_m.keys() & seqs_x.keys()):
         x = seqs_x[n]
-        gravar(x, juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], indice_nome, mapa))
+        dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
+        if dados != x['dados']:
+            novos[x['entrada']] = (n, dados)
 
-    if novos:
-        # acrescenta os ossos ao fim de TrackBoneNames
-        dados = alvo['dados']
-        ini = dados.index(lista)
-        entradas = lista[24:] + b''.join(struct.pack('>2i', indice_nome(o), 0) for o in novos)
-        nova = lista[:12] + struct.pack('>3i', 4 + len(entradas), 0, len(todos)) + entradas
-        gravar(alvo, dados[:ini] + nova + dados[ini + len(lista):])
-
-    if len(nomes) > nc:
-        pos = len(arq)
-        for s, fl in nomes:
-            arq += struct.pack('>i', len(s) + 1) + s.encode('latin1') + b'\0' + fl
-        struct.pack_into('>2i', arq, h + 4, len(nomes), pos)
-        struct.pack_into('>i', arq, 8, len(arq))
-
+    ex = sorted(exportacoes(rx), key=lambda x: x['offset'])
+    alterados = [i for i, x in enumerate(ex) if x['entrada'] in novos]
+    faixa = ex[alterados[0]:alterados[-1] + 1]
+    inicio, fim = faixa[0]['offset'], faixa[-1]['offset'] + faixa[-1]['tamanho']
+    # dados com endereço gravado dentro deles (texturas, sons) não podem mudar de lugar
+    assert {x['classe'] for x in faixa} <= {'AnimSequence', 'AnimSet'} or all(
+        x['classe'].startswith(('Anim', 'RAnim')) for x in faixa), {x['classe'] for x in faixa}
+    regiao = bytearray()
+    for x in faixa:
+        dados = novos[x['entrada']][1] if x['entrada'] in novos else x['dados']
+        struct.pack_into('>2i', arq, x['entrada'] + 36, len(dados), inicio + len(regiao))
+        regiao += dados
+    assert len(regiao) <= fim - inicio, 'não cabe no espaço original: sobram %d' % (len(regiao) - fim + inicio)
+    arq[inicio:fim] = regiao + bytes(fim - inicio - len(regiao))
+    assert len(arq) == len(rx['dados'])
     open(saida, 'wb').write(arq)
-    return feitas, novos
+    return sorted(n for n, _ in novos.values()), faixa, fim - inicio - len(regiao)
 
 
 if __name__ == '__main__':
     mod, base, saida = sys.argv[1:4]
     assert saida not in (mod, base)
-    feitas, novos = montar(mod, base, saida)
-    print(len(feitas), 'movimentos trocados;', len(novos), 'ossos acrescentados')
+    feitas, faixa, folga = montar(mod, base, saida)
+    print(len(feitas), 'movimentos trocados;', len(faixa), 'objetos na faixa; sobra', folga, 'bytes')
     print(' '.join(feitas))
