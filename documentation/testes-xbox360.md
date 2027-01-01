@@ -118,3 +118,11 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - 14 das 18 animações, cada uma no lugar da original (`converter_movimentos.py --sem-mover`). Fora: Land_To_Run, Run_Forward, Turn_Left_180, Walk_Forward.
 - Se carregar: o problema do teste 11 estava no reposicionamento ou em uma dessas 4. Se travar: está nos dados das animações.
 - Resultado: pendente.
+
+### Resultado do teste 13
+- Carregou e nenhum movimento pareceu diferente (relato do responsável).
+
+## Teste 14: o jogo usa este BM_Movement?
+- `scripts/teste_pose.py`: pose agachada do próprio Batman em Stand_Idle, Walk_Forward, Walk_Slow e Run_Forward, sem mover objetos.
+- Se o Batman ficar agachado em pé: o arquivo é usado. Se ficar normal: o jogo lê essas animações de outro lugar.
+- Resultado: pendente.

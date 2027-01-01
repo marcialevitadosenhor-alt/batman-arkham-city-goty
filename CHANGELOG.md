@@ -29,3 +29,4 @@
 - 01/01/2027: teste 10 travou; teste 11 preparado sem alterar cabeçalho, nomes nem tamanho do pacote (não testado no console).
 - 01/01/2027: teste 11 travou; teste 12 (controle) preparado com scripts/teste_controle.py.
 - 01/01/2027: teste 12 carregou (compressão descartada como causa); teste 13 preparado sem mover objetos.
+- 01/01/2027: teste 13 sem diferença visível; teste 14 (pose agachada) preparado.
