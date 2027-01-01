@@ -52,3 +52,7 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - Com o arquivo do teste 02 na pasta, o desafio ficou carregando sem parar (relato do responsável). Isso indica que o modo desafio lê o arquivo.
 - [H] Causas possíveis: formato sem compressão não aceito; tamanho diferente do registrado em `Xbox360TOC.txt`; erro na montagem do pacote.
 - Próximo: testar o arquivo do teste 01 (só regravado) no modo desafio e verificar o `Xbox360TOC.txt`.
+
+## Teste 01 no modo desafio (01/01/2027)
+- **Resultado:** travou (relato do responsável), mesmo sem alterar o conteúdo. O resultado "A" anterior do teste 01 não era válido.
+- [H] Causa no formato sem compressão ou no tamanho diferente (`Xbox360TOC.txt`). Falta confirmar que o original carrega no mesmo desafio.
