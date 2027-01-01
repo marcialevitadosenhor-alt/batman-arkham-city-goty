@@ -38,7 +38,9 @@ def montar(base, modelo, saida):
         nomes.append([s, flags_nome])
         return len(nomes) - 1
     principal = [n for n, _ in nomes].index(os.path.basename(base).split('-')[-1][:-4])
-    nomes[principal][0] = 'Playable_Catwoman_Std_SF'
+    arquivo = os.path.basename(modelo)
+    arquivo = arquivo[arquivo.index('Playable_'):-4]  # ex.: Playable_Catwoman_Std_1_SF
+    nomes[principal][0] = arquivo
 
     imps = bytearray(b[io:io + 28 * ic])
     bmgame = next(-k - 1 for k in range(ic) if nomes[u(imps, 28 * k + 20, 'i')[0]][0] == 'BmGame')
@@ -61,10 +63,10 @@ def montar(base, modelo, saida):
     # a classe 'Package' precisa usar o indice de importacao do pacote base, nao o do modelo
     classe_pacote = u(exps[next(k for k, x in enumerate(cv['exports']) if x['classe'] == 'Package')], 0, 'i')[0]
     struct.pack_into('>i', pacote, 0, classe_pacote)
-    struct.pack_into('>iii', pacote, 8, 0, nome('Playable_Catwoman_Std'), 0)
+    struct.pack_into('>iii', pacote, 8, 0, nome(arquivo[:-3]), 0)
     struct.pack_into('>ii', pacote, 36, 0, 0)
     struct.pack_into('>iii', obj, 0, classe, 0, 0)
-    struct.pack_into('>iii', obj, 8, ec + 1, nome('Playable_Catwoman_Std'), 0)
+    struct.pack_into('>iii', obj, 8, ec + 1, nome(arquivo[:-3]), 0)
     struct.pack_into('>ii', obj, 36, len(dados), pos_dados)
     exps += [pacote, obj]
 
@@ -85,7 +87,7 @@ def montar(base, modelo, saida):
 if __name__ == '__main__':
     base, modelo, pasta = sys.argv[1:4]
     os.makedirs(pasta, exist_ok=True)
-    saida = os.path.join(pasta, 'Playable_Catwoman_Std_SF.xxx')
+    saida = os.path.join(pasta, modelo[modelo.index('Playable_'):])
     assert os.path.abspath(saida) not in (os.path.abspath(base), os.path.abspath(modelo))
     montar(base, modelo, saida)
     print(saida, os.path.getsize(saida), 'bytes')

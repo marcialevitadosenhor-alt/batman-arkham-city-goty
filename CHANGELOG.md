@@ -23,3 +23,4 @@
 - Teste 04 preparado (scripts/recomprimir.py).
 - Teste 05: compactador LZX próprio; pacote regravado no tamanho original.
 - Teste 07 carregou no console. Preparado o teste 08 (Coringa) com scripts/comprimir_pacote.py.
+- Teste 08: sem reversão para a Mulher-Gato; chicote rígido.

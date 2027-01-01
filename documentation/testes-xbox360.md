@@ -83,3 +83,8 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ## Teste 07 e teste 08
 - Teste 07 carregou no modo desafio (relato do responsável): o console aceita pacote comprimido pelo nosso compactador.
 - Teste 08: montagem do teste 02 (malha do Coringa no registro da roupa padrão) comprimida com `scripts/comprimir_pacote.py`; 688128 bytes, com `Xbox360TOC.txt` atualizado. Conferido com libmspack; não testado no console.
+
+## Teste 08: detalhes (relato do responsável)
+- O Coringa não volta a ser a Mulher-Gato; as versões com dano não precisaram ser trocadas (teste 09 não enviado).
+- Único problema observado: o chicote fica rígido.
+- [H] O corpo original (`Catwoman_Whip_Skin`) tem partes do chicote que o corpo do Coringa não tem.
