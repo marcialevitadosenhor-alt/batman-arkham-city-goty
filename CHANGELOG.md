@@ -30,3 +30,4 @@
 - 01/01/2027: teste 11 travou; teste 12 (controle) preparado com scripts/teste_controle.py.
 - 01/01/2027: teste 12 carregou (compressão descartada como causa); teste 13 preparado sem mover objetos.
 - 01/01/2027: teste 13 sem diferença visível; teste 14 (pose agachada) preparado.
+- 01/01/2027: teste 14 confirmou o arquivo usado; teste 15 preparado (scripts/reduzir_animacao.py).

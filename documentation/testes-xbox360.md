@@ -126,3 +126,11 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - `scripts/teste_pose.py`: pose agachada do próprio Batman em Stand_Idle, Walk_Forward, Walk_Slow e Run_Forward, sem mover objetos.
 - Se o Batman ficar agachado em pé: o arquivo é usado. Se ficar normal: o jogo lê essas animações de outro lugar.
 - Resultado: pendente.
+
+### Resultado do teste 14
+- O Batman ficou agachado (relato do responsável): o jogo usa o `BM_Movement` deste arquivo.
+
+## Teste 15: 18 movimentos do Coringa sem mover objetos
+- `converter_movimentos.py --sem-mover --reduzir`: Run_Forward, Walk_Forward, Land_To_Run e Turn_Left_180 com menos quadros-chave (18, 19, 21 e 27) para caber no lugar.
+- `reduzir_animacao.py` reconstrói as 1123 animações originais sem diferença quando não há redução.
+- Resultado: pendente.

@@ -9,6 +9,7 @@ Uso: python converter_movimentos.py Playable_Joker_SF.upk Playable_Batman_SF.xxx
 Depois: python comprimir_pacote.py Playable_Batman_SF.xxx saida_sem_compressao.xxx saida_final.xxx"""
 import struct, sys
 import animzip
+import reduzir_animacao
 import inventario_upk as inv
 from regravar import regravar
 
@@ -112,7 +113,7 @@ def conjunto(r, nome):
     return ex[i], seqs, ossos, lista
 
 
-def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False):
+def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movement', sem_mover=False, reduzir=False):
     """Grava o pacote sem compressão, sem mudar o cabeçalho, os nomes nem o tamanho: só os objetos entre
     a primeira e a última animação alterada são reacomodados dentro do mesmo espaço."""
     rm, rx = inv.ler(mod), inv.ler(base)
@@ -134,6 +135,13 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
         feitas = []
         for x in exportacoes(rx):
             n, dados = novos.get(x['entrada'], (None, None))
+            if n and len(dados) > x['tamanho'] and reduzir:
+                # menos quadros-chave, até caber no lugar da original
+                _, bloco = partes(dados, '>', rx['nomes'])
+                cab = dados[:len(dados) - len(bloco) - 4]
+                bloco, limite = reduzir_animacao.ajustar(bloco, x['tamanho'] - len(cab) - 4)
+                dados = cab + struct.pack('>i', len(bloco)) + bloco
+                print('reduzida:', n, 'até', limite, 'quadros-chave')
             if n and len(dados) <= x['tamanho']:
                 struct.pack_into('>i', arq, x['entrada'] + 36, len(dados))
                 arq[x['offset']:x['offset'] + x['tamanho']] = dados + bytes(x['tamanho'] - len(dados))
@@ -164,7 +172,8 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
 if __name__ == '__main__':
     mod, base, saida = sys.argv[1:4]
     sem_mover = '--sem-mover' in sys.argv
+    reduzir = '--reduzir' in sys.argv
     assert saida not in (mod, base)
-    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover)
+    feitas, faixa, folga = montar(mod, base, saida, sem_mover=sem_mover, reduzir=reduzir)
     print(len(feitas), 'movimentos trocados;', len(faixa), 'objetos na faixa; sobra', folga, 'bytes')
     print(' '.join(feitas))
