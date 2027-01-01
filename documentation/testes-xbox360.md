@@ -60,3 +60,8 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 ## Xbox360TOC.txt
 - [V] Registra `Playable_Catwoman_Std_SF.xxx` com 458752 bytes; o arquivo regravado tem 1719022.
 - Teste 03: arquivo do teste 01 junto com `Xbox360TOC.txt` com esse tamanho atualizado. Não testado.
+
+## Teste 03 e 04
+- Teste 03 (sem compressão, TOC atualizado): travou.
+- Teste 04: mesmo conteúdo em LZX com blocos sem compactação (`scripts/recomprimir.py`) e TOC atualizado. Verificado só com nosso descompactador; não testado no console.
+- Ainda não confirmado: o arquivo original carrega no mesmo desafio?

@@ -20,3 +20,4 @@
 - Confirmado: a Mulher-Gato é lida de um pacote de DLC. Adicionado scripts/listar_dlc.py (somente leitura; testado só com pacote sintético).
 - DLC: 21 arquivos da Mulher-Gato listados (sem Playable_Catwoman_Std_SF); adicionado scripts/extrair_dlc.py.
 - Adicionado scripts/analisar.py: resumo em texto para analisar sem enviar o arquivo do jogo.
+- Teste 04 preparado (scripts/recomprimir.py).
