@@ -55,7 +55,9 @@ def comprimir(base, montado, forcar=()):
         pos = len(arq)
         arq += d[:4] + struct.pack('>3i', 131072, sum(map(len, blocos)), us) + tabela + b''.join(blocos)
         struct.pack_into('>4i', arq, o + 8 + 16 * i, uo, us, pos, len(arq) - pos)
-    return bytes(arq) + bytes(-len(arq) % 32768), m, inicio
+    # nunca menor que o original: o Xbox360TOC.txt continua valendo
+    total = max(len(arq) + (-len(arq) % 32768), len(d))
+    return bytes(arq) + bytes(total - len(arq)), m, inicio
 
 if __name__ == '__main__':
     base, montado, saida = sys.argv[1:4]
