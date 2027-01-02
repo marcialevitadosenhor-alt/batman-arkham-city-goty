@@ -126,7 +126,11 @@ def montar(mod, base, saida, origem_nome='JK_Movement', destino_nome='BM_Movemen
         mapa = {i: ossos_x.index(o) for i, o in enumerate(ossos_m) if o in ossos_x}
         for n in sorted(seqs_m.keys() & seqs_x.keys()):
             x = seqs_x[n]
-            dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
+            try:
+                dados = juntar(seqs_m[n]['dados'], rm['nomes'], x['dados'], rx['nomes'], rx['nomes'].index, mapa)
+            except (AssertionError, KeyError) as erro:  # ossos ou propriedades sem equivalente
+                print('fora:', origem_nome, n, erro)
+                continue
             if dados != x['dados']:
                 novos[x['entrada']] = (n, dados)
 

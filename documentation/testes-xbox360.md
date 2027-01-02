@@ -205,3 +205,10 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - Diferenças conhecidas: materiais do 360; sem o ponto `FlowerSpray` (o spray sai do centro do corpo); sem as gotículas do segundo emissor; quantidade no efeito da capa segue a rajada do efeito do jogo.
 - Efeitos colaterais: a fumaça do disparo de arpão e a poeira da queda com a capa mudam.
 - Resultado: pendente.
+
+## Teste 24: esquiva, desvio e atordoamentos
+- Teste 23 mais `Evade_Forward_01` (por cima do inimigo) e `Redirect` de `JK_Attack` no `BM_Combat`, `Multi_Stun` de `JK_Combat` e `Super_Stun_01/02` de `JK_SuperStun`.
+- Contra-ataques: os conjuntos de counter do mod são iguais aos do Batman; não há animação própria a converter.
+- Fora: `StandIdle_AfterCombat_01` a `04` (incompatíveis), arma e cartas.
+- O pulo sobre o inimigo ainda não foi identificado.
+- Resultado: pendente (teste 23 ainda sem resultado).

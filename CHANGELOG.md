@@ -43,3 +43,4 @@
 - 01/01/2027: teste 21 preparado com fumaça verde (não testado).
 - 01/01/2027: teste 21 sem fumaça; teste 22 usa a bomba de fumaça em verde (não testado).
 - 01/01/2027: teste 22 mostrou fumaça; teste 23 usa os valores do spray do mod (não testado).
+- 01/01/2027: teste 24 preparado com esquiva, desvio e atordoamentos (não testado).
