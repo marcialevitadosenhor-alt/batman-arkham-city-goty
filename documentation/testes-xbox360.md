@@ -196,3 +196,12 @@ Um teste só será considerado bem-sucedido quando o jogo iniciar de forma está
 - `BMSmokeBomb_P` pintada de verde, disparada sem ponto fixo no corpo, nos mesmos momentos.
 - Efeito colateral: a bomba de fumaça do Batman fica verde.
 - Resultado: pendente.
+
+### Resultado do teste 22
+- A fumaça apareceu, mas não ficou fiel ao mod (relato do responsável). Também: falta uma animação furtiva em que o Coringa pula em cima do inimigo.
+
+## Teste 23: spray com os valores do mod
+- `fumaca_verde.py` copia de `Spray_can` (finalização pela frente) e `fx_JokerSpray_p` (capa) a cor, transparência, tamanho, velocidade, duração e crescimento para `fx_muzzle_Smokeonly_p` e `fx_GrabFloorSmoke_p`.
+- Diferenças conhecidas: materiais do 360; sem o ponto `FlowerSpray` (o spray sai do centro do corpo); sem as gotículas do segundo emissor; quantidade no efeito da capa segue a rajada do efeito do jogo.
+- Efeitos colaterais: a fumaça do disparo de arpão e a poeira da queda com a capa mudam.
+- Resultado: pendente.
